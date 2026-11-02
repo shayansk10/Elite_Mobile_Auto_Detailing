@@ -229,7 +229,7 @@ export default function App() {
         }}
       />
 
-      {/* Promotional Limited-Time 10% OFF Offer Popup */}
+      {/* Promotional Limited-Time 11% OFF Offer Popup */}
       <PromoOfferModal />
 
     </div>
