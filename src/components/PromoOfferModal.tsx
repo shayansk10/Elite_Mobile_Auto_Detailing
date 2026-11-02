@@ -38,7 +38,7 @@ export const PromoOfferModal: React.FC<PromoOfferModalProps> = () => {
     zip_code: '',
     preferred_date: '',
     preferred_time: '',
-    notes: '10% OFF Promo applied ($206.10 - Exterior & Interior Both)'
+    notes: '10% OFF Promo applied ($203 - Exterior & Interior Both)'
   });
 
   const [submittedData, setSubmittedData] = useState<BookingFormData | null>(null);
@@ -220,7 +220,7 @@ export const PromoOfferModal: React.FC<PromoOfferModalProps> = () => {
                 </div>
                 <div className="text-right">
                   <span className="text-3xl sm:text-4xl font-heading font-black text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 via-sky-200 to-white">
-                    $206.10
+                    $203
                   </span>
                 </div>
               </div>
@@ -282,7 +282,7 @@ export const PromoOfferModal: React.FC<PromoOfferModalProps> = () => {
             <div>
               <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-cyan-950/80 border border-cyan-400/40 text-cyan-300 font-mono text-[11px] font-bold uppercase tracking-wider mb-2">
                 <Percent className="w-3 h-3 text-cyan-400" />
-                <span>10% OFF PROMO APPLIED: $206.10 (SAVE $22.90)</span>
+                <span>10% OFF PROMO APPLIED: $203 (SAVE $22.90)</span>
               </div>
               <h2
                 id="promo-offer-title"
@@ -291,7 +291,7 @@ export const PromoOfferModal: React.FC<PromoOfferModalProps> = () => {
                 CLAIM YOUR 10% OFF DETAIL
               </h2>
               <p className="text-xs sm:text-sm text-slate-300 mt-1 leading-relaxed">
-                Provide your vehicle details and preferred appointment window to secure the discounted promotional rate of <strong className="text-cyan-400">$206.10</strong> for Exterior & Interior Both.
+                Provide your vehicle details and preferred appointment window to secure the discounted promotional rate of <strong className="text-cyan-400">$203</strong> for Exterior & Interior Both.
               </p>
             </div>
 
@@ -519,7 +519,7 @@ export const PromoOfferModal: React.FC<PromoOfferModalProps> = () => {
                     </div>
                   ) : (
                     <>
-                      <span>CONFIRM & CLAIM 10% OFF ($206.10)</span>
+                      <span>CONFIRM & CLAIM 10% OFF ($203)</span>
                       <ArrowRight className="w-4 h-4" />
                     </>
                   )}
@@ -547,7 +547,7 @@ export const PromoOfferModal: React.FC<PromoOfferModalProps> = () => {
 
             <div className="p-4 rounded-xl bg-slate-950/80 border border-slate-800 text-xs sm:text-sm text-slate-300 space-y-2 max-w-md mx-auto text-left">
               <p>
-                Thank you, <strong className="text-white">{submittedData?.name || 'Customer'}</strong>! Your 10% OFF promotional detail for <strong className="text-cyan-400">Exterior & Interior Both ($206.10)</strong> has been sent to our detailing team.
+                Thank you, <strong className="text-white">{submittedData?.name || 'Customer'}</strong>! Your 10% OFF promotional detail for <strong className="text-cyan-400">Exterior & Interior Both ($203)</strong> has been sent to our detailing team.
               </p>
               <p className="text-slate-400 text-xs">
                 A confirmation has been sent to <span className="text-white font-medium">{submittedData?.email}</span>. We will review your vehicle details ({submittedData?.vehicle_make} {submittedData?.vehicle_model}) and call/text you at <strong className="text-cyan-400">{submittedData?.phone}</strong> shortly to confirm your scheduled slot.
