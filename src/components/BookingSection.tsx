@@ -17,19 +17,40 @@ import { BUSINESS_INFO, SERVICES_DATA } from '../data/content';
 import { BookingFormData } from '../types';
 import { sendInquiryForm } from '../services/emailjs';
 import { ScrollReveal } from './ScrollReveal';
+import {
+  DEFAULT_CUSTOM_DETAIL_NOTE,
+  getNotesForServiceChange,
+  hasCustomDetailingNote
+} from '../utils/notesHelper';
 
 interface BookingSectionProps {
   prefillServiceOrPackage?: string;
   prefillZipCode?: string;
+  prefillNotes?: string;
   onClearPrefill?: () => void;
 }
 
 export const BookingSection: React.FC<BookingSectionProps> = ({
   prefillServiceOrPackage,
   prefillZipCode,
+  prefillNotes,
   onClearPrefill
 }) => {
   const formRef = useRef<HTMLFormElement>(null);
+  const customNotesRef = useRef<string>(DEFAULT_CUSTOM_DETAIL_NOTE);
+
+  // Compute initial service and notes
+  const initialService = prefillServiceOrPackage ? (
+    (prefillServiceOrPackage.toLowerCase().includes('custom') || prefillServiceOrPackage.toLowerCase().includes('deep cleaning')) ? 'Deep Cleaning / Custom Detail' :
+    (prefillServiceOrPackage.toLowerCase().includes('both') || (prefillServiceOrPackage.toLowerCase().includes('exterior') && prefillServiceOrPackage.toLowerCase().includes('interior'))) ? 'Exterior & Interior Both' :
+    prefillServiceOrPackage.toLowerCase().includes('exterior') ? 'Exterior' :
+    prefillServiceOrPackage.toLowerCase().includes('interior') ? 'Interior' :
+    'Exterior & Interior Both'
+  ) : 'Exterior & Interior Both';
+
+  const initialNotes = initialService === 'Deep Cleaning / Custom Detail'
+    ? (prefillNotes && prefillNotes.trim() ? prefillNotes : DEFAULT_CUSTOM_DETAIL_NOTE)
+    : (prefillNotes && !hasCustomDetailingNote(prefillNotes) ? prefillNotes : '');
 
   const [formData, setFormData] = useState<BookingFormData>({
     name: '',
@@ -37,17 +58,12 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
     email: '',
     vehicle_make: '',
     vehicle_model: '',
-    service_needed: prefillServiceOrPackage ? (
-      (prefillServiceOrPackage.toLowerCase().includes('both') || (prefillServiceOrPackage.toLowerCase().includes('exterior') && prefillServiceOrPackage.toLowerCase().includes('interior'))) ? 'Exterior & Interior Both' :
-      prefillServiceOrPackage.toLowerCase().includes('exterior') ? 'Exterior' :
-      (prefillServiceOrPackage.toLowerCase().includes('custom') || prefillServiceOrPackage.toLowerCase().includes('other') || prefillServiceOrPackage.toLowerCase().includes('paint') || prefillServiceOrPackage.toLowerCase().includes('ceramic')) ? 'Exterior & Interior Both' :
-      'Interior'
-    ) : 'Interior',
+    service_needed: initialService,
     service_address: '',
     zip_code: prefillZipCode || '',
     preferred_date: '',
     preferred_time: '',
-    notes: ''
+    notes: initialNotes
   });
 
   const [submittedData, setSubmittedData] = useState<BookingFormData | null>(null);
@@ -56,17 +72,39 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
   useEffect(() => {
+    if (prefillNotes && hasCustomDetailingNote(prefillNotes)) {
+      customNotesRef.current = prefillNotes;
+    }
+  }, [prefillNotes]);
+
+  useEffect(() => {
     if (prefillServiceOrPackage) {
       const lower = prefillServiceOrPackage.toLowerCase();
-      if (lower.includes('both') || (lower.includes('exterior') && lower.includes('interior'))) {
-        setFormData((prev) => ({ ...prev, service_needed: 'Exterior & Interior Both' }));
+      let targetService = 'Exterior & Interior Both';
+      if (lower.includes('custom') || lower.includes('deep cleaning')) {
+        targetService = 'Deep Cleaning / Custom Detail';
+      } else if (lower.includes('both') || (lower.includes('exterior') && lower.includes('interior'))) {
+        targetService = 'Exterior & Interior Both';
       } else if (lower.includes('exterior')) {
-        setFormData((prev) => ({ ...prev, service_needed: 'Exterior' }));
-      } else if (lower.includes('custom') || lower.includes('other') || lower.includes('paint') || lower.includes('ceramic')) {
-        setFormData((prev) => ({ ...prev, service_needed: 'Exterior & Interior Both' }));
+        targetService = 'Exterior';
+      } else if (lower.includes('interior')) {
+        targetService = 'Interior';
       } else {
-        setFormData((prev) => ({ ...prev, service_needed: 'Interior' }));
+        targetService = 'Exterior & Interior Both';
       }
+
+      setFormData((prev) => {
+        const updatedNotes = getNotesForServiceChange(
+          targetService,
+          prev.notes || '',
+          customNotesRef.current
+        );
+        return {
+          ...prev,
+          service_needed: targetService,
+          notes: updatedNotes
+        };
+      });
     }
   }, [prefillServiceOrPackage]);
 
@@ -83,7 +121,24 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
     e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>
   ) => {
     const { name, value } = e.target;
-    setFormData((prev) => ({ ...prev, [name]: value }));
+
+    if (name === 'service_needed') {
+      const newService = value;
+      setFormData((prev) => {
+        const updatedNotes = getNotesForServiceChange(
+          newService,
+          prev.notes || '',
+          customNotesRef.current
+        );
+        return {
+          ...prev,
+          service_needed: newService,
+          notes: updatedNotes
+        };
+      });
+    } else {
+      setFormData((prev) => ({ ...prev, [name]: value }));
+    }
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -100,13 +155,14 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
       setSubmittedData({ ...formData });
       setIsSubmitted(true);
       // Reset form fields only upon successful transmission
+      customNotesRef.current = DEFAULT_CUSTOM_DETAIL_NOTE;
       setFormData({
         name: '',
         phone: '',
         email: '',
         vehicle_make: '',
         vehicle_model: '',
-        service_needed: 'Interior',
+        service_needed: 'Exterior & Interior Both',
         service_address: '',
         zip_code: '',
         preferred_date: '',
@@ -386,6 +442,7 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
                       <option value="Interior">Interior</option>
                       <option value="Exterior">Exterior</option>
                       <option value="Exterior & Interior Both">Exterior & Interior Both</option>
+                      <option value="Deep Cleaning / Custom Detail">Deep Cleaning / Custom Detail</option>
                     </select>
                   </div>
 

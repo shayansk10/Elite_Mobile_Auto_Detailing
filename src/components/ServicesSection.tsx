@@ -8,9 +8,10 @@ import {
 } from 'lucide-react';
 import { ServiceItem } from '../types';
 import { ScrollReveal } from './ScrollReveal';
+import { CustomDetailingSection } from './CustomDetailingSection';
 
 interface ServicesSectionProps {
-  onSelectServiceForBooking: (serviceName: string) => void;
+  onSelectServiceForBooking: (serviceName: string, notes?: string) => void;
   onOpenServiceModal?: (service: ServiceItem) => void;
 }
 
@@ -140,7 +141,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
                 onClick={() => onSelectServiceForBooking('Interior Detailing')}
                 className="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white font-heading font-extrabold text-xs sm:text-sm tracking-wider uppercase shadow-lg shadow-cyan-500/25 hover:shadow-cyan-400/40 transition-all duration-200 flex items-center justify-center gap-2 group/btn cursor-pointer active:scale-[0.98]"
               >
-                <span>GET QUOTE</span>
+                <span>BOOK NOW</span>
                 <ArrowRight className="w-4 h-4 group-hover/btn:translate-x-1 transition-transform" />
               </button>
             </div>
@@ -213,7 +214,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
                 onClick={() => onSelectServiceForBooking('Exterior Detailing')}
                 className="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white font-heading font-extrabold text-xs sm:text-sm tracking-wider uppercase shadow-lg shadow-cyan-500/25 hover:shadow-cyan-400/40 transition-all duration-200 flex items-center justify-center gap-2 group/btn cursor-pointer active:scale-[0.98]"
               >
-                <span>GET QUOTE</span>
+                <span>BOOK NOW</span>
                 <ArrowRight className="w-4 h-4 group-hover/btn:translate-x-1 transition-transform" />
               </button>
             </div>
@@ -286,7 +287,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
                 onClick={() => onSelectServiceForBooking('Exterior & Interior Both')}
                 className="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white font-heading font-extrabold text-xs sm:text-sm tracking-wider uppercase shadow-lg shadow-cyan-500/25 hover:shadow-cyan-400/40 transition-all duration-200 flex items-center justify-center gap-2 group/btn cursor-pointer active:scale-[0.98]"
               >
-                <span>GET YOUR QUOTE</span>
+                <span>BOOK NOW</span>
                 <ArrowRight className="w-4 h-4 group-hover/btn:translate-x-1 transition-transform" />
               </button>
             </div>
@@ -294,6 +295,13 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
         </ScrollReveal>
 
         </div>
+
+        {/* Custom Deep Cleaning & Auto Detailing Section Directly Below The 3 Service Cards */}
+        <CustomDetailingSection
+          onRequestCustomEstimate={(_selectedServices, notesSummary) =>
+            onSelectServiceForBooking('Deep Cleaning / Custom Detail', notesSummary)
+          }
+        />
 
       </div>
     </section>

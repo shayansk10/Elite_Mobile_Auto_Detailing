@@ -31,6 +31,7 @@ export default function App() {
   const [selectedServiceModal, setSelectedServiceModal] = useState<ServiceItem | null>(null);
   const [isBookingModalOpen, setIsBookingModalOpen] = useState(false);
   const [bookingPrefillService, setBookingPrefillService] = useState<string | undefined>(undefined);
+  const [bookingPrefillNotes, setBookingPrefillNotes] = useState<string | undefined>(undefined);
   const [isZipModalOpen, setIsZipModalOpen] = useState(false);
   const [confirmedZipCode, setConfirmedZipCode] = useState<string>('');
 
@@ -87,8 +88,9 @@ export default function App() {
     }
   };
 
-  const openBookingModal = (serviceOrPackageName?: string) => {
+  const openBookingModal = (serviceOrPackageName?: string, notes?: string) => {
     setBookingPrefillService(serviceOrPackageName);
+    setBookingPrefillNotes(notes);
     setIsBookingModalOpen(true);
   };
 
@@ -140,7 +142,7 @@ export default function App() {
 
             {/* Services Section */}
             <ServicesSection
-              onSelectServiceForBooking={(serviceName) => openBookingModal(serviceName)}
+              onSelectServiceForBooking={(serviceName, notes) => openBookingModal(serviceName, notes)}
               onOpenServiceModal={(service) => setSelectedServiceModal(service)}
             />
 
@@ -169,7 +171,11 @@ export default function App() {
             <BookingSection
               prefillServiceOrPackage={bookingPrefillService}
               prefillZipCode={confirmedZipCode}
-              onClearPrefill={() => setBookingPrefillService(undefined)}
+              prefillNotes={bookingPrefillNotes}
+              onClearPrefill={() => {
+                setBookingPrefillService(undefined);
+                setBookingPrefillNotes(undefined);
+              }}
             />
 
             {/* SEO-Friendly FAQ Accordion */}
@@ -208,8 +214,12 @@ export default function App() {
       {/* Premium Booking & Estimate Popup Modal */}
       <BookingModal
         isOpen={isBookingModalOpen}
-        onClose={() => setIsBookingModalOpen(false)}
+        onClose={() => {
+          setIsBookingModalOpen(false);
+          setBookingPrefillNotes(undefined);
+        }}
         prefillService={bookingPrefillService}
+        prefillNotes={bookingPrefillNotes}
       />
 
       {/* ZIP Code Availability Modal for Fully Mobile Rig */}
