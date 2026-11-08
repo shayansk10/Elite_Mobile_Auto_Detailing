@@ -18,11 +18,16 @@ import { sendInquiryForm } from '../services/emailjs';
 const SESSION_STORAGE_KEY = 'elite_promo_offer_dismissed';
 
 interface PromoOfferModalProps {
-  // Optional controlled open state if needed
-  forceOpen?: boolean;
+  isOpenControlled?: boolean;
+  initialView?: 'offer' | 'form';
+  onCloseControlled?: () => void;
 }
 
-export const PromoOfferModal: React.FC<PromoOfferModalProps> = () => {
+export const PromoOfferModal: React.FC<PromoOfferModalProps> = ({
+  isOpenControlled,
+  initialView = 'offer',
+  onCloseControlled,
+}) => {
   const [isOpen, setIsOpen] = useState(false);
   const [view, setView] = useState<'offer' | 'form' | 'success'>('offer');
   const formRef = useRef<HTMLFormElement>(null);
@@ -38,7 +43,7 @@ export const PromoOfferModal: React.FC<PromoOfferModalProps> = () => {
     zip_code: '',
     preferred_date: '',
     preferred_time: '',
-    notes: '11% OFF Promo applied ($203 - Exterior & Interior Both)'
+    notes: '11% OFF Promotional Offer Applied — $203 for Exterior & Interior Both Detail (Save $26).'
   });
 
   const [submittedData, setSubmittedData] = useState<BookingFormData | null>(null);
@@ -60,6 +65,23 @@ export const PromoOfferModal: React.FC<PromoOfferModalProps> = () => {
       // Fallback if sessionStorage is disabled or restricted
     }
   }, []);
+
+  // Sync external controlled state if provided
+  useEffect(() => {
+    if (isOpenControlled !== undefined) {
+      if (isOpenControlled) {
+        setIsOpen(true);
+        setView(initialView);
+        setFormData((prev) => ({
+          ...prev,
+          service_needed: 'Exterior & Interior Both',
+          notes: '11% OFF Promotional Offer Applied — $203 for Exterior & Interior Both Detail (Save $26).'
+        }));
+      } else {
+        setIsOpen(false);
+      }
+    }
+  }, [isOpenControlled, initialView]);
 
   // Handle ESC key to close modal
   useEffect(() => {
@@ -90,6 +112,9 @@ export const PromoOfferModal: React.FC<PromoOfferModalProps> = () => {
       // Ignore storage errors
     }
     setIsOpen(false);
+    if (onCloseControlled) {
+      onCloseControlled();
+    }
   };
 
   const handleChange = (
@@ -101,6 +126,11 @@ export const PromoOfferModal: React.FC<PromoOfferModalProps> = () => {
 
   const handleClaimClick = () => {
     setView('form');
+    setFormData((prev) => ({
+      ...prev,
+      service_needed: 'Exterior & Interior Both',
+      notes: '11% OFF Promotional Offer Applied — $203 for Exterior & Interior Both Detail (Save $26).'
+    }));
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -209,8 +239,8 @@ export const PromoOfferModal: React.FC<PromoOfferModalProps> = () => {
                 </span>
               </div>
 
-              <div className="flex items-center justify-between pt-1">
-                <div>
+              <div className="flex items-center justify-between gap-3 pt-1">
+                <div className="min-w-0">
                   <span className="text-white font-heading font-extrabold text-sm sm:text-base uppercase tracking-wider block">
                     Your Price:
                   </span>
@@ -218,8 +248,11 @@ export const PromoOfferModal: React.FC<PromoOfferModalProps> = () => {
                     Special promotional rate
                   </span>
                 </div>
-                <div className="text-right">
-                  <span className="text-3xl sm:text-4xl font-heading font-black text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 via-sky-200 to-white">
+                <div className="text-right shrink-0 whitespace-nowrap">
+                  <span
+                    className="text-3xl sm:text-4xl font-heading font-black text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 via-sky-200 to-white whitespace-nowrap inline-block"
+                    style={{ whiteSpace: 'nowrap', fontVariantNumeric: 'tabular-nums' }}
+                  >
                     $203
                   </span>
                 </div>

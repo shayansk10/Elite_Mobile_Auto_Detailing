@@ -21,6 +21,8 @@ import { FloatingTextButton } from './components/FloatingTextButton';
 import { ServiceDetailModal } from './components/Modals';
 import { BookingModal } from './components/BookingModal';
 import { PromoOfferModal } from './components/PromoOfferModal';
+import { PromotionalOfferSection } from './components/PromotionalOfferSection';
+import { FloatingPromoButton } from './components/FloatingPromoButton';
 import { ZipAvailabilityModal } from './components/ZipAvailabilityModal';
 import { PrivacyPolicyPage } from './pages/PrivacyPolicyPage';
 import { TermsConditionsPage } from './pages/TermsConditionsPage';
@@ -34,6 +36,13 @@ export default function App() {
   const [bookingPrefillNotes, setBookingPrefillNotes] = useState<string | undefined>(undefined);
   const [isZipModalOpen, setIsZipModalOpen] = useState(false);
   const [confirmedZipCode, setConfirmedZipCode] = useState<string>('');
+  const [isPromoModalOpen, setIsPromoModalOpen] = useState(false);
+  const [promoModalInitialView, setPromoModalInitialView] = useState<'offer' | 'form'>('offer');
+
+  const openPromoModal = (view: 'offer' | 'form' = 'form') => {
+    setPromoModalInitialView(view);
+    setIsPromoModalOpen(true);
+  };
 
   useEffect(() => {
     const handleLocationChange = () => {
@@ -158,6 +167,9 @@ export default function App() {
             {/* High-Impact Before & After Section (Interactive Slider) */}
             <BeforeAfterSection onOpenBooking={(finishTitle) => openBookingModal(finishTitle)} />
 
+            {/* Dedicated Promotional 11% OFF Special Offer Section ($203 Exterior & Interior Both) */}
+            <PromotionalOfferSection onClaimOffer={() => openPromoModal('form')} />
+
             {/* Client Reviews Section */}
             <ReviewsSection onOpenBooking={() => openBookingModal()} />
 
@@ -211,6 +223,9 @@ export default function App() {
       {/* Global Floating TEXT US Button */}
       <FloatingTextButton />
 
+      {/* Global Floating Promotional Offer Shortcut Button */}
+      <FloatingPromoButton onClaimOffer={() => openPromoModal('form')} />
+
       {/* Premium Booking & Estimate Popup Modal */}
       <BookingModal
         isOpen={isBookingModalOpen}
@@ -240,7 +255,11 @@ export default function App() {
       />
 
       {/* Promotional Limited-Time 11% OFF Offer Popup */}
-      <PromoOfferModal />
+      <PromoOfferModal
+        isOpenControlled={isPromoModalOpen}
+        initialView={promoModalInitialView}
+        onCloseControlled={() => setIsPromoModalOpen(false)}
+      />
 
     </div>
   );
