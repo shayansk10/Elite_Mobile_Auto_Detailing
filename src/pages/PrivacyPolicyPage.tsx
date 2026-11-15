@@ -3,7 +3,6 @@ import {
   ShieldCheck,
   Lock,
   ArrowLeft,
-  Phone,
   Mail,
   MapPin,
   Calendar,
@@ -109,7 +108,7 @@ export const PrivacyPolicyPage: React.FC<PrivacyPolicyPageProps> = ({
               <CheckCircle2 className="w-4 h-4 text-cyan-400 shrink-0 mt-0.5" />
               <div>
                 <strong className="text-white text-xs block uppercase tracking-wide">Phone Number</strong>
-                <span className="text-xs text-slate-400">For phone calls, SMS appointment confirmations, and on-the-way updates.</span>
+                <span className="text-xs text-slate-400">For SMS appointment confirmations and on-the-way updates.</span>
               </div>
             </div>
 
@@ -301,7 +300,7 @@ export const PrivacyPolicyPage: React.FC<PrivacyPolicyPageProps> = ({
             </li>
             <li className="flex items-start gap-2.5">
               <MessageSquare className="w-4 h-4 text-cyan-400 shrink-0 mt-0.5" />
-              <span><strong>Telecommunication Carriers:</strong> For standard SMS and voice routing when you call or text our business line.</span>
+              <span><strong>Telecommunication Carriers:</strong> For standard SMS routing when you text our business line.</span>
             </li>
           </ul>
 
@@ -356,12 +355,12 @@ export const PrivacyPolicyPage: React.FC<PrivacyPolicyPageProps> = ({
             If you have questions, concerns, or requests regarding this Privacy Policy or how your personal information is handled by Elite Mobile Auto Detailing, please contact our team:
           </p>
 
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="p-4 rounded-xl bg-slate-950/80 border border-slate-800">
-              <Phone className="w-4 h-4 text-cyan-400 mb-2" />
-              <div className="text-xs text-slate-400 uppercase font-mono mb-1">Phone / Text</div>
+              <MessageSquare className="w-4 h-4 text-cyan-400 mb-2" />
+              <div className="text-xs text-slate-400 uppercase font-mono mb-1">Text Us</div>
               <a
-                href={BUSINESS_INFO.telLink}
+                href={BUSINESS_INFO.smsLink}
                 className="text-white hover:text-cyan-400 font-semibold text-sm transition-colors"
               >
                 {BUSINESS_INFO.displayPhone}
@@ -377,14 +376,6 @@ export const PrivacyPolicyPage: React.FC<PrivacyPolicyPageProps> = ({
               >
                 {BUSINESS_INFO.email}
               </a>
-            </div>
-
-            <div className="p-4 rounded-xl bg-slate-950/80 border border-slate-800">
-              <MapPin className="w-4 h-4 text-cyan-400 mb-2" />
-              <div className="text-xs text-slate-400 uppercase font-mono mb-1">Primary Address</div>
-              <div className="text-white text-xs leading-snug">
-                1134 Old Water Dr<br />Houston, TX 77001
-              </div>
             </div>
           </div>
         </section>

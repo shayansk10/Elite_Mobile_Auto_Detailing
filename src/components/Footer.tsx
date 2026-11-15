@@ -1,8 +1,6 @@
 import React from 'react';
 import {
-  Phone,
   Mail,
-  MapPin,
   Calendar,
   ChevronRight,
   MessageSquare,
@@ -111,21 +109,15 @@ export const Footer: React.FC<FooterProps> = ({
               {BUSINESS_INFO.tagline} Professional mobile auto detailing focused on quality, convenience, and a showroom-level finish wherever you are.
             </p>
 
-            {/* Direct Contact Phone & Text Buttons */}
-            <div className="pt-1 flex flex-wrap items-center gap-2.5">
-              <a
-                href={BUSINESS_INFO.telLink}
-                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-800 hover:border-cyan-500/50 text-white hover:text-cyan-400 text-xs font-semibold transition-colors"
-              >
-                <Phone className="w-3.5 h-3.5 text-cyan-400" />
-                <span>{BUSINESS_INFO.displayPhone}</span>
-              </a>
+            {/* Direct Contact Text Button */}
+            <div className="pt-1">
               <a
                 href={BUSINESS_INFO.smsLink}
-                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-800 hover:border-cyan-500/50 text-slate-200 hover:text-cyan-400 text-xs font-semibold transition-colors"
+                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-800 hover:border-cyan-500/50 text-white hover:text-cyan-400 text-xs font-semibold transition-colors"
+                aria-label={`Text us at ${BUSINESS_INFO.displayPhone}`}
               >
                 <MessageSquare className="w-3.5 h-3.5 text-cyan-400" />
-                <span>Text Us</span>
+                <span>{BUSINESS_INFO.displayPhone}</span>
               </a>
             </div>
 
@@ -227,26 +219,9 @@ export const Footer: React.FC<FooterProps> = ({
             </h4>
             
             <div className="space-y-3 text-xs">
-              <div className="flex items-start gap-2.5">
-                <MapPin className="w-4 h-4 text-cyan-400 shrink-0 mt-0.5" />
-                <div>
-                  <span className="text-white font-medium block">Primary Address</span>
-                  <span className="text-[11px] text-slate-400 leading-snug">
-                    1134 Old Water Dr<br />Houston, TX 77001
-                  </span>
-                </div>
-              </div>
-
-              <div className="flex items-center gap-2.5">
-                <Phone className="w-4 h-4 text-cyan-400 shrink-0" />
-                <a href={BUSINESS_INFO.telLink} className="hover:text-cyan-400 font-semibold text-white">
-                  {BUSINESS_INFO.displayPhone}
-                </a>
-              </div>
-
               <div className="flex items-center gap-2.5">
                 <MessageSquare className="w-4 h-4 text-cyan-400 shrink-0" />
-                <a href={BUSINESS_INFO.smsLink} className="hover:text-cyan-400 font-medium text-slate-300">
+                <a href={BUSINESS_INFO.smsLink} className="hover:text-cyan-400 font-semibold text-white">
                   Text: {BUSINESS_INFO.displayPhone}
                 </a>
               </div>

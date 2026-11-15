@@ -153,7 +153,7 @@ export const PromoOfferModal: React.FC<PromoOfferModalProps> = ({
     } catch (err: unknown) {
       console.error('EmailJS promotional offer submission error:', err);
       setErrorMessage(
-        'Unable to submit your offer request right now. Please check your connection or contact us directly by phone or text at (832) 284-0769.'
+        'Unable to submit your offer request right now. Please check your connection or text us directly at (832) 284-0769.'
       );
     } finally {
       setIsSubmitting(false);
@@ -335,11 +335,7 @@ export const PromoOfferModal: React.FC<PromoOfferModalProps> = ({
                 <div className="space-y-1">
                   <p className="font-semibold">{errorMessage}</p>
                   <p className="text-[11px] text-red-300">
-                    Call:{' '}
-                    <a href={BUSINESS_INFO.telLink} className="underline font-bold">
-                      {BUSINESS_INFO.displayPhone}
-                    </a>{' '}
-                    • Text:{' '}
+                    Text Us:{' '}
                     <a href={BUSINESS_INFO.smsLink} className="underline font-bold">
                       {BUSINESS_INFO.displayPhone}
                     </a>
@@ -583,7 +579,7 @@ export const PromoOfferModal: React.FC<PromoOfferModalProps> = ({
                 Thank you, <strong className="text-white">{submittedData?.name || 'Customer'}</strong>! Your 11% OFF promotional detail for <strong className="text-cyan-400">Exterior & Interior Both ($203)</strong> has been sent to our detailing team.
               </p>
               <p className="text-slate-400 text-xs">
-                A confirmation has been sent to <span className="text-white font-medium">{submittedData?.email}</span>. We will review your vehicle details ({submittedData?.vehicle_make} {submittedData?.vehicle_model}) and call/text you at <strong className="text-cyan-400">{submittedData?.phone}</strong> shortly to confirm your scheduled slot.
+                A confirmation has been sent to <span className="text-white font-medium">{submittedData?.email}</span>. We will review your vehicle details ({submittedData?.vehicle_make} {submittedData?.vehicle_model}) and text you at <strong className="text-cyan-400">{submittedData?.phone}</strong> shortly to confirm your scheduled slot.
               </p>
             </div>
 

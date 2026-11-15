@@ -2,9 +2,8 @@ import React, { useEffect } from 'react';
 import {
   FileText,
   ArrowLeft,
-  Phone,
+  MessageSquare,
   Mail,
-  MapPin,
   Calendar,
   CheckCircle2,
   ShieldAlert,
@@ -110,7 +109,7 @@ export const TermsConditionsPage: React.FC<TermsConditionsPageProps> = ({
             </h2>
           </div>
           <p className="mb-3">
-            Inquiries and estimate requests submitted through our online forms represent preliminary communications. Any estimate provided online, by email, phone, or text message is based on the information provided regarding your vehicle's make, model, selected service category, and stated condition.
+            Inquiries and estimate requests submitted through our online forms represent preliminary communications. Any estimate provided online, by email, or by text message is based on the information provided regarding your vehicle's make, model, selected service category, and stated condition.
           </p>
           <p>
             Estimates are subject to verification upon our technician's physical inspection of the vehicle prior to beginning work.
@@ -128,7 +127,7 @@ export const TermsConditionsPage: React.FC<TermsConditionsPageProps> = ({
             </h2>
           </div>
           <p className="mb-3">
-            Submitting a booking form requests a preferred date, time window, and service package. An appointment is officially scheduled once confirmed by {BUSINESS_INFO.name} through direct phone, text, or email communication.
+            Submitting a booking form requests a preferred date, time window, and service package. An appointment is officially scheduled once confirmed by {BUSINESS_INFO.name} through direct text or email communication.
           </p>
           <p>
             We strive to accommodate all requested time slots; however, appointment availability is subject to scheduling logistics and technician routing.
@@ -362,12 +361,12 @@ export const TermsConditionsPage: React.FC<TermsConditionsPageProps> = ({
             If you have questions regarding these Terms & Conditions or wish to discuss our services, please reach out to our team:
           </p>
 
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="p-4 rounded-xl bg-slate-950/80 border border-slate-800">
-              <Phone className="w-4 h-4 text-cyan-400 mb-2" />
-              <div className="text-xs text-slate-400 uppercase font-mono mb-1">Phone / Text</div>
+              <MessageSquare className="w-4 h-4 text-cyan-400 mb-2" />
+              <div className="text-xs text-slate-400 uppercase font-mono mb-1">Text Us</div>
               <a
-                href={BUSINESS_INFO.telLink}
+                href={BUSINESS_INFO.smsLink}
                 className="text-white hover:text-cyan-400 font-semibold text-sm transition-colors"
               >
                 {BUSINESS_INFO.displayPhone}
@@ -383,14 +382,6 @@ export const TermsConditionsPage: React.FC<TermsConditionsPageProps> = ({
               >
                 {BUSINESS_INFO.email}
               </a>
-            </div>
-
-            <div className="p-4 rounded-xl bg-slate-950/80 border border-slate-800">
-              <MapPin className="w-4 h-4 text-cyan-400 mb-2" />
-              <div className="text-xs text-slate-400 uppercase font-mono mb-1">Primary Address</div>
-              <div className="text-white text-xs leading-snug">
-                1134 Old Water Dr<br />Houston, TX 77001
-              </div>
             </div>
           </div>
         </section>

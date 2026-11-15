@@ -27,6 +27,7 @@ import { ZipAvailabilityModal } from './components/ZipAvailabilityModal';
 import { PrivacyPolicyPage } from './pages/PrivacyPolicyPage';
 import { TermsConditionsPage } from './pages/TermsConditionsPage';
 import { ServiceItem } from './types';
+import { useFooterInView } from './hooks/useFooterInView';
 
 export default function App() {
   const [currentPage, setCurrentPage] = useState<'home' | 'privacy' | 'terms'>('home');
@@ -38,6 +39,9 @@ export default function App() {
   const [confirmedZipCode, setConfirmedZipCode] = useState<string>('');
   const [isPromoModalOpen, setIsPromoModalOpen] = useState(false);
   const [promoModalInitialView, setPromoModalInitialView] = useState<'offer' | 'form'>('offer');
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const isFooterVisible = useFooterInView('site-footer');
+  const shouldHideFloatingButtons = isFooterVisible || isMobileMenuOpen;
 
   const openPromoModal = (view: 'offer' | 'form' = 'form') => {
     setPromoModalInitialView(view);
@@ -137,6 +141,7 @@ export default function App() {
         onOpenBooking={openBookingModal}
         onNavigateHome={(sectionHref) => navigateTo('home', sectionHref)}
         currentPage={currentPage}
+        onMobileMenuOpenChange={setIsMobileMenuOpen}
       />
 
       {/* Main Content Area */}
@@ -221,10 +226,13 @@ export default function App() {
       <MobileStickyBar onOpenBooking={() => openBookingModal()} />
 
       {/* Global Floating TEXT US Button */}
-      <FloatingTextButton />
+      <FloatingTextButton isHidden={shouldHideFloatingButtons} />
 
       {/* Global Floating Promotional Offer Shortcut Button */}
-      <FloatingPromoButton onClaimOffer={() => openPromoModal('form')} />
+      <FloatingPromoButton
+        onClaimOffer={() => openPromoModal('form')}
+        isHidden={shouldHideFloatingButtons}
+      />
 
       {/* Premium Booking & Estimate Popup Modal */}
       <BookingModal

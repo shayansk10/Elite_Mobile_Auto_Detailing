@@ -13,7 +13,6 @@ export const BUSINESS_INFO = {
   phone: '+18322840769',
   rawPhone: '8322840769',
   displayPhone: '(832) 284-0769',
-  telLink: 'tel:+18322840769',
   smsLink: 'sms:+18322840769',
   email: 'elitemobileautodetailing8@gmail.com',
   primaryCity: '[PRIMARY CITY]',

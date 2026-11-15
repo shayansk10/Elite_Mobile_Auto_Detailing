@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { MapPin, CheckCircle2, Search, ArrowRight, Phone, Globe } from 'lucide-react';
+import { MapPin, CheckCircle2, Search, ArrowRight, MessageSquare, Globe } from 'lucide-react';
 import { BUSINESS_INFO } from '../data/content';
 import { ScrollReveal } from './ScrollReveal';
 
@@ -128,17 +128,12 @@ export const ServiceAreaSection: React.FC = () => {
                   </div>
                   <div className="flex flex-wrap items-center gap-3">
                     <a
-                      href={BUSINESS_INFO.telLink}
-                      className="inline-flex items-center gap-1.5 text-xs font-heading font-bold text-cyan-400 hover:text-cyan-300 transition-colors"
-                    >
-                      <Phone className="w-3.5 h-3.5" />
-                      <span>{BUSINESS_INFO.displayPhone}</span>
-                    </a>
-                    <a
                       href={BUSINESS_INFO.smsLink}
-                      className="inline-flex items-center gap-1 text-xs font-heading font-bold text-slate-300 hover:text-cyan-400 transition-colors"
+                      className="inline-flex items-center gap-1.5 text-xs font-heading font-bold text-cyan-400 hover:text-cyan-300 transition-colors"
+                      aria-label={`Text us at ${BUSINESS_INFO.displayPhone}`}
                     >
-                      <span>• Text Us</span>
+                      <MessageSquare className="w-3.5 h-3.5" />
+                      <span>Text Us: {BUSINESS_INFO.displayPhone}</span>
                     </a>
                   </div>
                 </div>

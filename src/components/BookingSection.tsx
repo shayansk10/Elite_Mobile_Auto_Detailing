@@ -1,7 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import {
   Calendar,
-  Phone,
   Mail,
   MessageSquare,
   Car,
@@ -173,7 +172,7 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
     } catch (err: unknown) {
       console.error('EmailJS submission error:', err);
       setErrorMessage(
-        'Unable to send your request at this moment. Please check your connection or contact us directly by phone or text at (832) 284-0769.'
+        'Unable to send your request at this moment. Please check your connection or text us directly at (832) 284-0769.'
       );
     } finally {
       setIsSubmitting(false);
@@ -226,14 +225,6 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
                 >
                   <MessageSquare className="w-4 h-4 shrink-0" />
                   <span className="truncate">TEXT US: {BUSINESS_INFO.displayPhone}</span>
-                </a>
-
-                <a
-                  href={BUSINESS_INFO.telLink}
-                  className="w-full py-3 px-3 sm:px-4 rounded-xl bg-slate-900 border border-slate-750 hover:border-cyan-500/40 text-slate-200 hover:text-white font-heading font-bold text-xs tracking-wider uppercase flex items-center justify-center gap-2 transition-colors"
-                >
-                  <Phone className="w-4 h-4 text-cyan-400 shrink-0" />
-                  <span className="truncate">CALL DIRECT: {BUSINESS_INFO.displayPhone}</span>
                 </a>
               </div>
             </div>
@@ -289,7 +280,7 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
                   </h3>
 
                   <p className="text-slate-300 text-sm max-w-lg mx-auto leading-relaxed">
-                    Thank you, <strong className="text-white">{submittedData?.name || 'Customer'}</strong>. Your inquiry has been sent directly to our team. A confirmation has also been dispatched to <strong className="text-cyan-400">{submittedData?.email}</strong>. We will review your vehicle specifications ({submittedData?.vehicle_make} {submittedData?.vehicle_model}) and call/text you at <strong className="text-cyan-400">{submittedData?.phone}</strong> shortly to confirm your slot.
+                    Thank you, <strong className="text-white">{submittedData?.name || 'Customer'}</strong>. Your inquiry has been sent directly to our team. A confirmation has also been dispatched to <strong className="text-cyan-400">{submittedData?.email}</strong>. We will review your vehicle specifications ({submittedData?.vehicle_make} {submittedData?.vehicle_model}) and text you at <strong className="text-cyan-400">{submittedData?.phone}</strong> shortly to confirm your slot.
                   </p>
 
                   <div className="p-4 rounded-xl bg-slate-900 border border-slate-800 max-w-md mx-auto text-xs text-slate-400 text-left space-y-1">
@@ -334,7 +325,7 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
                       <div className="space-y-1">
                         <p className="font-semibold">{errorMessage}</p>
                         <p className="text-[11px] text-red-300">
-                          Direct phone: <a href={BUSINESS_INFO.telLink} className="underline font-bold">{BUSINESS_INFO.displayPhone}</a> • Direct text: <a href={BUSINESS_INFO.smsLink} className="underline font-bold">Text Us</a>
+                          Direct text: <a href={BUSINESS_INFO.smsLink} className="underline font-bold">{BUSINESS_INFO.displayPhone}</a>
                         </p>
                       </div>
                     </div>

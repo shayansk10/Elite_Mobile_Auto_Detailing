@@ -168,7 +168,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
     } catch (err: unknown) {
       console.error('EmailJS booking modal submission error:', err);
       setErrorMessage(
-        'Unable to send your request at this moment. Please check your connection or contact us directly by phone or text at (832) 284-0769.'
+        'Unable to send your request at this moment. Please check your connection or text us directly at (832) 284-0769.'
       );
     } finally {
       setIsSubmitting(false);
@@ -289,7 +289,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                 <div className="space-y-1">
                   <p className="font-semibold">{errorMessage}</p>
                   <p className="text-[11px] text-red-300">
-                    Call: <a href={BUSINESS_INFO.telLink} className="underline font-bold">{BUSINESS_INFO.displayPhone}</a> • Text: <a href={BUSINESS_INFO.smsLink} className="underline font-bold">{BUSINESS_INFO.displayPhone}</a>
+                    Text Us: <a href={BUSINESS_INFO.smsLink} className="underline font-bold">{BUSINESS_INFO.displayPhone}</a>
                   </p>
                 </div>
               </div>

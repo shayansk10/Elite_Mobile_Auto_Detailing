@@ -1,15 +1,25 @@
 import React from 'react';
 import { MessageSquare } from 'lucide-react';
 
-export const FloatingTextButton: React.FC = () => {
+interface FloatingTextButtonProps {
+  isHidden?: boolean;
+}
+
+export const FloatingTextButton: React.FC<FloatingTextButtonProps> = ({ isHidden = false }) => {
   return (
     <aside
       aria-label="Quick SMS Contact"
-      className="fixed bottom-20 right-4 sm:right-6 lg:bottom-7 lg:right-7 z-40 pointer-events-auto"
+      aria-hidden={isHidden}
+      className={`fixed bottom-20 right-4 sm:right-6 lg:bottom-7 lg:right-7 z-40 transition-all duration-300 ease-out ${
+        isHidden
+          ? 'opacity-0 translate-y-2 pointer-events-none invisible'
+          : 'opacity-100 translate-y-0 pointer-events-auto visible'
+      }`}
     >
       <a
         id="global-floating-text-btn"
         href="sms:+18322840769"
+        tabIndex={isHidden ? -1 : undefined}
         className="group relative flex items-center gap-2.5 px-4 sm:px-5 py-2.5 sm:py-3 rounded-full bg-gradient-to-r from-[#06101e]/95 via-[#09182d]/95 to-[#06101e]/95 border border-cyan-400/50 hover:border-cyan-300 text-white font-heading font-black text-xs sm:text-sm tracking-wider uppercase shadow-xl animate-subtle-float animate-pulse-glow transition-all duration-300 hover:scale-105 active:scale-95 cursor-pointer backdrop-blur-md"
         aria-label="Text us at (832) 284-0769"
       >
