@@ -29,6 +29,9 @@ import { TermsConditionsPage } from './pages/TermsConditionsPage';
 import { ServiceItem } from './types';
 import { useFooterInView } from './hooks/useFooterInView';
 
+// Temporarily paused — set to true or update offer components when launching a future campaign after Dec 10, 2026
+const IS_PROMO_ACTIVE = false;
+
 export default function App() {
   const [currentPage, setCurrentPage] = useState<'home' | 'privacy' | 'terms'>('home');
   const [selectedServiceModal, setSelectedServiceModal] = useState<ServiceItem | null>(null);
@@ -173,7 +176,9 @@ export default function App() {
             <BeforeAfterSection onOpenBooking={(finishTitle) => openBookingModal(finishTitle)} />
 
             {/* Dedicated Promotional 11% OFF Special Offer Section ($203 Exterior & Interior Both) */}
-            <PromotionalOfferSection onClaimOffer={() => openPromoModal('form')} />
+            {IS_PROMO_ACTIVE && (
+              <PromotionalOfferSection onClaimOffer={() => openPromoModal('form')} />
+            )}
 
             {/* Client Reviews Section */}
             <ReviewsSection onOpenBooking={() => openBookingModal()} />
@@ -229,10 +234,12 @@ export default function App() {
       <FloatingTextButton isHidden={shouldHideFloatingButtons} />
 
       {/* Global Floating Promotional Offer Shortcut Button */}
-      <FloatingPromoButton
-        onClaimOffer={() => openPromoModal('form')}
-        isHidden={shouldHideFloatingButtons}
-      />
+      {IS_PROMO_ACTIVE && (
+        <FloatingPromoButton
+          onClaimOffer={() => openPromoModal('form')}
+          isHidden={shouldHideFloatingButtons}
+        />
+      )}
 
       {/* Premium Booking & Estimate Popup Modal */}
       <BookingModal
@@ -263,11 +270,14 @@ export default function App() {
       />
 
       {/* Promotional Limited-Time 11% OFF Offer Popup */}
-      <PromoOfferModal
-        isOpenControlled={isPromoModalOpen}
-        initialView={promoModalInitialView}
-        onCloseControlled={() => setIsPromoModalOpen(false)}
-      />
+      {IS_PROMO_ACTIVE && (
+        <PromoOfferModal
+          enabled={IS_PROMO_ACTIVE}
+          isOpenControlled={isPromoModalOpen}
+          initialView={promoModalInitialView}
+          onCloseControlled={() => setIsPromoModalOpen(false)}
+        />
+      )}
 
     </div>
   );

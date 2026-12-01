@@ -18,12 +18,14 @@ import { sendInquiryForm } from '../services/emailjs';
 const SESSION_STORAGE_KEY = 'elite_promo_offer_dismissed';
 
 interface PromoOfferModalProps {
+  enabled?: boolean;
   isOpenControlled?: boolean;
   initialView?: 'offer' | 'form';
   onCloseControlled?: () => void;
 }
 
 export const PromoOfferModal: React.FC<PromoOfferModalProps> = ({
+  enabled = false,
   isOpenControlled,
   initialView = 'offer',
   onCloseControlled,
@@ -50,8 +52,9 @@ export const PromoOfferModal: React.FC<PromoOfferModalProps> = ({
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
-  // Check session storage on mount and show automatically on first entry
+  // Check session storage on mount and show automatically on first entry when promo is enabled
   useEffect(() => {
+    if (!enabled) return;
     try {
       const isDismissed = sessionStorage.getItem(SESSION_STORAGE_KEY);
       if (!isDismissed) {
@@ -64,7 +67,7 @@ export const PromoOfferModal: React.FC<PromoOfferModalProps> = ({
     } catch {
       // Fallback if sessionStorage is disabled or restricted
     }
-  }, []);
+  }, [enabled]);
 
   // Sync external controlled state if provided
   useEffect(() => {
