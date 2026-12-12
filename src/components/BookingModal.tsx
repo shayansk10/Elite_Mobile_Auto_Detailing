@@ -1,12 +1,13 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { X, MessageSquare, Sparkles, CheckCircle2, ArrowRight, AlertCircle } from 'lucide-react';
+import { X, MessageSquare, Sparkles, CheckCircle2, ArrowRight, AlertCircle, Snowflake } from 'lucide-react';
 import { BUSINESS_INFO } from '../data/content';
 import { BookingFormData } from '../types';
 import { sendInquiryForm } from '../services/emailjs';
 import {
   DEFAULT_CUSTOM_DETAIL_NOTE,
   getNotesForServiceChange,
-  hasCustomDetailingNote
+  hasCustomDetailingNote,
+  hasChristmasPromoNote
 } from '../utils/notesHelper';
 
 interface BookingModalProps {
@@ -14,6 +15,7 @@ interface BookingModalProps {
   onClose: () => void;
   prefillService?: string;
   prefillNotes?: string;
+  isChristmasPromo?: boolean;
 }
 
 export const BookingModal: React.FC<BookingModalProps> = ({
@@ -21,6 +23,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
   onClose,
   prefillService,
   prefillNotes,
+  isChristmasPromo = false,
 }) => {
   const formRef = useRef<HTMLFormElement>(null);
   const customNotesRef = useRef<string>(DEFAULT_CUSTOM_DETAIL_NOTE);
@@ -77,8 +80,15 @@ export const BookingModal: React.FC<BookingModalProps> = ({
       let initialNotes = '';
       if (initialService === 'Deep Cleaning / Custom Detail') {
         initialNotes = prefillNotes && prefillNotes.trim() ? prefillNotes : customNotesRef.current;
-      } else {
+      } else if (isChristmasPromo && initialService === 'Exterior & Interior Both') {
         initialNotes = prefillNotes && !hasCustomDetailingNote(prefillNotes) ? prefillNotes : '';
+      } else {
+        initialNotes =
+          prefillNotes &&
+          !hasCustomDetailingNote(prefillNotes) &&
+          !hasChristmasPromoNote(prefillNotes)
+            ? prefillNotes
+            : '';
       }
 
       setFormData((prev) => ({
@@ -87,7 +97,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
         notes: initialNotes
       }));
     }
-  }, [prefillService, prefillNotes, isOpen]);
+  }, [prefillService, prefillNotes, isOpen, isChristmasPromo]);
 
   // Handle ESC key to close modal
   useEffect(() => {
@@ -112,6 +122,9 @@ export const BookingModal: React.FC<BookingModalProps> = ({
   }, [isOpen]);
 
   if (!isOpen) return null;
+
+  const showChristmasOfferState =
+    isChristmasPromo && formData.service_needed === 'Exterior & Interior Both';
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>
@@ -267,19 +280,39 @@ export const BookingModal: React.FC<BookingModalProps> = ({
           <div>
             {/* Modal Header */}
             <div className="pr-8 mb-5 border-b border-slate-850 pb-4">
-              <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-cyan-950/80 border border-cyan-500/30 text-cyan-400 text-[11px] font-mono uppercase tracking-wider mb-2">
-                <Sparkles className="w-3 h-3" />
-                <span>Mobile Auto Detailing</span>
-              </div>
-              <h2
-                id="booking-modal-title"
-                className="text-2xl sm:text-3xl font-heading font-black text-white tracking-tight leading-tight"
-              >
-                GET YOUR FREE ESTIMATE
-              </h2>
-              <p className="text-xs sm:text-sm text-slate-300 mt-1 leading-relaxed">
-                Tell us a little about your vehicle and the service you need. We'll get back to you with your estimate.
-              </p>
+              {showChristmasOfferState ? (
+                <>
+                  <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gradient-to-r from-red-950/90 via-slate-900 to-cyan-950/80 border border-red-500/40 text-red-200 text-[11px] font-mono font-bold uppercase tracking-wider mb-2">
+                    <Snowflake className="w-3 h-3 text-cyan-300" />
+                    <span>CHRISTMAS SPECIAL: $199 (SAVE $30 • REG. $229)</span>
+                  </div>
+                  <h2
+                    id="booking-modal-title"
+                    className="text-2xl sm:text-3xl font-heading font-black text-white tracking-tight leading-tight"
+                  >
+                    CLAIM YOUR CHRISTMAS OFFER
+                  </h2>
+                  <p className="text-xs sm:text-sm text-slate-300 mt-1 leading-relaxed">
+                    Complete your details below to lock in the <strong className="text-cyan-400">$199 Christmas Special</strong> for Exterior &amp; Interior Both Detailing.
+                  </p>
+                </>
+              ) : (
+                <>
+                  <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-cyan-950/80 border border-cyan-500/30 text-cyan-400 text-[11px] font-mono uppercase tracking-wider mb-2">
+                    <Sparkles className="w-3 h-3" />
+                    <span>Mobile Auto Detailing</span>
+                  </div>
+                  <h2
+                    id="booking-modal-title"
+                    className="text-2xl sm:text-3xl font-heading font-black text-white tracking-tight leading-tight"
+                  >
+                    GET YOUR FREE ESTIMATE
+                  </h2>
+                  <p className="text-xs sm:text-sm text-slate-300 mt-1 leading-relaxed">
+                    Tell us a little about your vehicle and the service you need. We'll get back to you with your estimate.
+                  </p>
+                </>
+              )}
             </div>
 
             {/* Error Notification Banner if EmailJS fails */}
@@ -387,6 +420,11 @@ export const BookingModal: React.FC<BookingModalProps> = ({
               <div>
                 <label htmlFor="modal-service-needed" className="block text-xs font-semibold text-slate-200 mb-1">
                   Service Needed <span className="text-cyan-400">*</span>
+                  {showChristmasOfferState && (
+                    <span className="ml-2 text-cyan-300 font-semibold">
+                      (Christmas Special: $199 — Save $30)
+                    </span>
+                  )}
                 </label>
                 <select
                   id="modal-service-needed"
@@ -394,7 +432,11 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                   name="service_needed"
                   value={formData.service_needed}
                   onChange={handleChange}
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-slate-750 text-sm text-white focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 transition-colors cursor-pointer"
+                  className={`w-full px-3.5 py-2.5 rounded-xl bg-slate-900/90 border text-sm focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 transition-colors cursor-pointer ${
+                    showChristmasOfferState
+                      ? 'border-cyan-500/50 text-cyan-300 font-semibold'
+                      : 'border-slate-750 text-white'
+                  }`}
                 >
                   <option value="Interior">Interior</option>
                   <option value="Exterior">Exterior</option>

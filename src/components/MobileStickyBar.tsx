@@ -10,7 +10,7 @@ export const MobileStickyBar: React.FC<MobileStickyBarProps> = ({ onOpenBooking 
   return (
     <div
       id="mobile-sticky-cta-bar"
-      className="fixed bottom-0 left-0 right-0 z-40 lg:hidden bg-[#05080e]/95 backdrop-blur-lg border-t border-cyan-500/30 px-3 sm:px-4 py-2.5 shadow-2xl shadow-black"
+      className="fixed bottom-0 left-0 right-0 z-40 lg:hidden bg-[#05080e]/95 backdrop-blur-lg border-t border-cyan-500/30 px-3 sm:px-4 pt-2.5 pb-[max(0.625rem,env(safe-area-inset-bottom))] shadow-2xl shadow-black"
     >
       <div className="flex items-center gap-2 max-w-md mx-auto">
         {/* Text button */}

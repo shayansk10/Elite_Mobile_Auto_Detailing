@@ -212,6 +212,30 @@
   will-change: opacity, transform;
 }
 
+/* Subtle snowfall motion for seasonal promotional showcase */
+@keyframes snowfallDrift {
+  0% {
+    transform: translateY(-12px) translateX(0px);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.75;
+  }
+  85% {
+    opacity: 0.65;
+  }
+  100% {
+    transform: translateY(340px) translateX(18px);
+    opacity: 0;
+  }
+}
+
+.animate-snowfall {
+  animation: snowfallDrift var(--snow-duration, 9s) linear infinite;
+  animation-delay: var(--snow-delay, 0s);
+  will-change: transform, opacity;
+}
+
 /* ==========================================================================
    Accessibility: prefers-reduced-motion
    ========================================================================== */
@@ -237,7 +261,8 @@
   .popup-overlay-fade,
   .popup-card-scale,
   .animate-subtle-float,
-  .animate-pulse-glow {
+  .animate-pulse-glow,
+  .animate-snowfall {
     opacity: 1 !important;
     transform: none !important;
     transition: none !important;

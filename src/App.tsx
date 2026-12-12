@@ -28,9 +28,9 @@ import { PrivacyPolicyPage } from './pages/PrivacyPolicyPage';
 import { TermsConditionsPage } from './pages/TermsConditionsPage';
 import { ServiceItem } from './types';
 import { useFooterInView } from './hooks/useFooterInView';
+import { CHRISTMAS_PROMO_NOTE } from './utils/notesHelper';
 
-// Temporarily paused — set to true or update offer components when launching a future campaign after Dec 10, 2026
-const IS_PROMO_ACTIVE = false;
+const IS_PROMO_ACTIVE = true;
 
 export default function App() {
   const [currentPage, setCurrentPage] = useState<'home' | 'privacy' | 'terms'>('home');
@@ -38,18 +38,18 @@ export default function App() {
   const [isBookingModalOpen, setIsBookingModalOpen] = useState(false);
   const [bookingPrefillService, setBookingPrefillService] = useState<string | undefined>(undefined);
   const [bookingPrefillNotes, setBookingPrefillNotes] = useState<string | undefined>(undefined);
+  const [isBookingChristmasPromo, setIsBookingChristmasPromo] = useState(false);
   const [isZipModalOpen, setIsZipModalOpen] = useState(false);
   const [confirmedZipCode, setConfirmedZipCode] = useState<string>('');
   const [isPromoModalOpen, setIsPromoModalOpen] = useState(false);
-  const [promoModalInitialView, setPromoModalInitialView] = useState<'offer' | 'form'>('offer');
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const isFooterVisible = useFooterInView('site-footer');
-  const shouldHideFloatingButtons = isFooterVisible || isMobileMenuOpen;
-
-  const openPromoModal = (view: 'offer' | 'form' = 'form') => {
-    setPromoModalInitialView(view);
-    setIsPromoModalOpen(true);
-  };
+  const isAnyModalOpen =
+    isBookingModalOpen ||
+    isPromoModalOpen ||
+    isZipModalOpen ||
+    selectedServiceModal !== null;
+  const shouldHideFloatingButtons = isFooterVisible || isMobileMenuOpen || isAnyModalOpen;
 
   useEffect(() => {
     const handleLocationChange = () => {
@@ -104,10 +104,19 @@ export default function App() {
     }
   };
 
-  const openBookingModal = (serviceOrPackageName?: string, notes?: string) => {
+  const openBookingModal = (
+    serviceOrPackageName?: string,
+    notes?: string,
+    christmasPromo = false
+  ) => {
     setBookingPrefillService(serviceOrPackageName);
     setBookingPrefillNotes(notes);
+    setIsBookingChristmasPromo(christmasPromo);
     setIsBookingModalOpen(true);
+  };
+
+  const openChristmasClaimForm = () => {
+    openBookingModal('Exterior & Interior Both', CHRISTMAS_PROMO_NOTE, true);
   };
 
   const handleZipAvailabilityConfirmed = (zip: string) => {
@@ -175,9 +184,9 @@ export default function App() {
             {/* High-Impact Before & After Section (Interactive Slider) */}
             <BeforeAfterSection onOpenBooking={(finishTitle) => openBookingModal(finishTitle)} />
 
-            {/* Dedicated Promotional 11% OFF Special Offer Section ($203 Exterior & Interior Both) */}
+            {/* Dedicated Christmas Special Offer Section ($199 Exterior & Interior Both) */}
             {IS_PROMO_ACTIVE && (
-              <PromotionalOfferSection onClaimOffer={() => openPromoModal('form')} />
+              <PromotionalOfferSection onClaimOffer={openChristmasClaimForm} />
             )}
 
             {/* Client Reviews Section */}
@@ -233,10 +242,10 @@ export default function App() {
       {/* Global Floating TEXT US Button */}
       <FloatingTextButton isHidden={shouldHideFloatingButtons} />
 
-      {/* Global Floating Promotional Offer Shortcut Button */}
+      {/* Global Floating Christmas Special Shortcut Button */}
       {IS_PROMO_ACTIVE && (
         <FloatingPromoButton
-          onClaimOffer={() => openPromoModal('form')}
+          onClaimOffer={() => setIsPromoModalOpen(true)}
           isHidden={shouldHideFloatingButtons}
         />
       )}
@@ -247,9 +256,11 @@ export default function App() {
         onClose={() => {
           setIsBookingModalOpen(false);
           setBookingPrefillNotes(undefined);
+          setIsBookingChristmasPromo(false);
         }}
         prefillService={bookingPrefillService}
         prefillNotes={bookingPrefillNotes}
+        isChristmasPromo={isBookingChristmasPromo}
       />
 
       {/* ZIP Code Availability Modal for Fully Mobile Rig */}
@@ -269,13 +280,13 @@ export default function App() {
         }}
       />
 
-      {/* Promotional Limited-Time 11% OFF Offer Popup */}
+      {/* Christmas Special Promotional Popup */}
       {IS_PROMO_ACTIVE && (
         <PromoOfferModal
           enabled={IS_PROMO_ACTIVE}
           isOpenControlled={isPromoModalOpen}
-          initialView={promoModalInitialView}
           onCloseControlled={() => setIsPromoModalOpen(false)}
+          onClaimOffer={openChristmasClaimForm}
         />
       )}
 
