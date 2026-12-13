@@ -1,14 +1,132 @@
-import React from 'react';
-import { Calendar, ArrowRight, ShieldCheck, Sparkles, MapPin, CheckCircle2 } from 'lucide-react';
+import React, { useEffect, useRef, useState } from 'react';
+import { Calendar, ArrowRight, ShieldCheck, Sparkles, MapPin, CheckCircle2, Volume2, VolumeX } from 'lucide-react';
 import { BUSINESS_INFO } from '../data/content';
 import { ScrollReveal } from './ScrollReveal';
+import { SnowDriftCap, ChristmasStringLights, WinterHeadingFlake } from './WinterDecorations';
 
 interface HeroProps {
   onBookDetail: () => void;
   onViewServices: () => void;
 }
 
+const SESSION_SOUND_PREF_KEY = 'elite_hero_video_sound_pref';
+
+const getInitialSoundPreference = (): 'on' | 'off' => {
+  try {
+    const saved = sessionStorage.getItem(SESSION_SOUND_PREF_KEY);
+    if (saved === 'off') return 'off';
+  } catch {
+    // Ignore sessionStorage restrictions
+  }
+  return 'on';
+};
+
+const saveSoundPreference = (pref: 'on' | 'off') => {
+  try {
+    sessionStorage.setItem(SESSION_SOUND_PREF_KEY, pref);
+  } catch {
+    // Ignore sessionStorage restrictions
+  }
+};
+
 export const Hero: React.FC<HeroProps> = ({ onBookDetail, onViewServices }) => {
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [isMuted, setIsMuted] = useState<boolean>(() => getInitialSoundPreference() === 'off');
+  const [autoplayBlocked, setAutoplayBlocked] = useState<boolean>(false);
+
+  useEffect(() => {
+    const videoEl = videoRef.current;
+    if (!videoEl) return;
+
+    let cancelled = false;
+    const pref = getInitialSoundPreference();
+
+    const startPlayback = async () => {
+      videoEl.volume = 0.7;
+
+      if (pref === 'off') {
+        videoEl.muted = true;
+        setIsMuted(true);
+        setAutoplayBlocked(false);
+        try {
+          await videoEl.play();
+        } catch {
+          // Ignore browser playback error when muted
+        }
+        return;
+      }
+
+      // Audio ON by default: attempt autoplay with original sound first
+      videoEl.muted = false;
+      try {
+        await videoEl.play();
+        if (!cancelled) {
+          const actuallyMuted = videoEl.muted || videoEl.volume === 0 || videoEl.paused;
+          setIsMuted(actuallyMuted);
+          setAutoplayBlocked(actuallyMuted);
+        }
+      } catch {
+        // Browser blocked unmuted autoplay -> start muted and show "TAP TO ENABLE SOUND"
+        if (cancelled) return;
+        videoEl.muted = true;
+        setIsMuted(true);
+        setAutoplayBlocked(true);
+        try {
+          await videoEl.play();
+        } catch {
+          // Ignore fallback playback rejection
+        }
+      }
+    };
+
+    startPlayback();
+
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  const handleEnableSound = () => {
+    const videoEl = videoRef.current;
+    if (!videoEl) return;
+
+    videoEl.muted = false;
+    videoEl.volume = 0.7;
+    const playAttempt = videoEl.play();
+    setIsMuted(false);
+    setAutoplayBlocked(false);
+    saveSoundPreference('on');
+    if (playAttempt !== undefined) {
+      playAttempt.catch(() => {
+        videoEl.muted = true;
+        setIsMuted(true);
+        setAutoplayBlocked(true);
+        videoEl.play().catch(() => {});
+      });
+    }
+  };
+
+  const handleToggleSound = () => {
+    const videoEl = videoRef.current;
+    if (!videoEl) return;
+
+    const nextMuted = !isMuted;
+    // Apply synchronously inside user click/tap so iOS Safari and mobile Chrome allow audio playback
+    videoEl.muted = nextMuted;
+    if (!nextMuted) {
+      videoEl.volume = 0.7;
+      videoEl.play().catch(() => {
+        videoEl.muted = true;
+        setIsMuted(true);
+        setAutoplayBlocked(true);
+        saveSoundPreference('off');
+      });
+    }
+    setIsMuted(nextMuted);
+    setAutoplayBlocked(false);
+    saveSoundPreference(nextMuted ? 'off' : 'on');
+  };
+
   return (
     <section
       id="hero-section"
@@ -34,8 +152,8 @@ export const Hero: React.FC<HeroProps> = ({ onBookDetail, onViewServices }) => {
           <ScrollReveal variant="fade-up" delay={80} className="lg:col-span-7 text-center lg:text-left space-y-6">
             
             {/* Small Brand Pill / Trust Marker */}
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900/90 border border-cyan-500/30 text-cyan-400 text-xs sm:text-sm font-medium tracking-wide shadow-lg shadow-cyan-950/40">
-              <span className="w-2 h-2 rounded-full bg-cyan-400 animate-ping" />
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900/90 border border-sky-300/35 text-cyan-400 text-xs sm:text-sm font-medium tracking-wide shadow-lg shadow-cyan-950/40 winter-frost-edge">
+              <WinterHeadingFlake className="text-sky-200" />
               <span className="text-white font-semibold">ELITE MOBILE AUTO DETAILING</span>
               <span className="text-slate-500">•</span>
               <span className="text-slate-300">We Come To You</span>
@@ -131,56 +249,89 @@ export const Hero: React.FC<HeroProps> = ({ onBookDetail, onViewServices }) => {
           <ScrollReveal variant="fade-scale" delay={180} className="lg:col-span-5 relative">
             <div className="relative mx-auto max-w-md lg:max-w-none">
               
-              {/* Electric blue glow container */}
-              <div className="relative rounded-2xl overflow-hidden border border-cyan-500/30 bg-gradient-to-b from-slate-900 to-black p-2 shadow-2xl shadow-cyan-950/50 group">
-                
-                {/* Image showcase */}
-                <div className="relative aspect-[4/3] rounded-xl overflow-hidden bg-black">
-                  <img
-                    id="hero-car-image"
-                    src="/assets/hero_car_detailing_1790092891302.jpg"
-                    alt="Luxury Audi sports car with showroom mirror ceramic detail by Elite Mobile Auto Detailing"
-                    className="w-full h-full object-cover object-center transform group-hover:scale-105 transition-transform duration-700"
-                    referrerPolicy="no-referrer"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-80" />
+              {/* Electric blue glow container with winter frost rim & snow drift cap */}
+              <div className="relative rounded-2xl overflow-hidden border border-sky-300/35 bg-gradient-to-b from-slate-900 to-black p-2 shadow-2xl shadow-cyan-950/50 winter-frost-edge group">
+                <SnowDriftCap
+                  variant="card"
+                  withIcicles
+                  className="absolute top-0 left-0 right-0 z-20"
+                />
+                <ChristmasStringLights
+                  compact
+                  className="hidden sm:flex absolute top-2 inset-x-0 z-20 opacity-85"
+                />
 
-                  {/* Corner Accent badge with official logo */}
-                  <div className="absolute top-3 left-3 flex items-center gap-2.5 px-3 py-1.5 rounded-full bg-black/85 backdrop-blur-md border border-cyan-500/40 shadow-lg">
-                    <img
-                      src="/elite-logo.jpg"
-                      alt="Elite Emblem"
-                      className="w-6 h-6 rounded-full"
-                      referrerPolicy="no-referrer"
+                {/* Video showcase */}
+                <div className="relative aspect-[4/3] rounded-xl overflow-hidden bg-[#040a16]">
+                  <video
+                    ref={videoRef}
+                    id="hero-showroom-video"
+                    muted={isMuted}
+                    loop
+                    playsInline
+                    preload="metadata"
+                    disablePictureInPicture
+                    controlsList="nodownload noplaybackrate noremoteplayback"
+                    poster="/assets/hero_car_detailing_1790092891302.jpg"
+                    onVolumeChange={() => {
+                      const videoEl = videoRef.current;
+                      if (!videoEl) return;
+                      const nowMuted = videoEl.muted || videoEl.volume === 0;
+                      setIsMuted(nowMuted);
+                      if (!nowMuted) {
+                        setAutoplayBlocked(false);
+                      }
+                    }}
+                    aria-label="Elite Mobile Auto Detailing showroom finish showcase video"
+                    className="w-full h-full object-cover object-center block pointer-events-none select-none"
+                  >
+                    <source
+                      src="/assets/aistudio/Elite_Commercial_Landscape_25s_ad230262.mp4"
+                      type="video/mp4"
                     />
-                    <span className="text-xs font-heading font-bold text-white tracking-wider">
-                      SHOWROOM FINISH
-                    </span>
-                  </div>
+                  </video>
 
-                  {/* Bottom Image Overlay Label */}
-                  <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between text-xs px-3 py-2 rounded-lg bg-black/80 backdrop-blur-md border border-slate-800">
-                    <div className="flex items-center gap-1.5 text-cyan-400 font-medium">
-                      <Sparkles className="w-3.5 h-3.5" />
-                      <span>Precision Paint Correction & Ceramic Seal</span>
-                    </div>
-                    <span className="text-slate-400 font-mono text-[10px]">100% Mobile</span>
-                  </div>
+                  {autoplayBlocked && isMuted ? (
+                    <button
+                      id="hero-video-enable-sound-btn"
+                      type="button"
+                      onClick={handleEnableSound}
+                      aria-label="Tap to enable video sound"
+                      className="absolute bottom-3 left-1/2 -translate-x-1/2 z-30 inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-black/85 hover:bg-slate-950 border border-cyan-400/75 hover:border-cyan-300 text-white font-heading font-extrabold text-[11px] sm:text-xs tracking-wider uppercase shadow-[0_0_24px_rgba(34,211,238,0.35)] backdrop-blur-md transition-all duration-200 active:scale-95 cursor-pointer whitespace-nowrap"
+                    >
+                      <Volume2 className="w-4 h-4 text-cyan-300 shrink-0" />
+                      <span>TAP TO ENABLE SOUND</span>
+                    </button>
+                  ) : (
+                    <button
+                      id="hero-video-sound-toggle"
+                      type="button"
+                      onClick={handleToggleSound}
+                      aria-pressed={!isMuted}
+                      aria-label={isMuted ? 'Turn video sound on' : 'Turn video sound off'}
+                      className={`absolute bottom-3 right-3 z-30 inline-flex items-center gap-2 px-3.5 py-2 rounded-full backdrop-blur-md border text-xs font-heading font-bold tracking-wider uppercase shadow-lg transition-all duration-200 active:scale-95 cursor-pointer whitespace-nowrap ${
+                        isMuted
+                          ? 'bg-black/80 hover:bg-black/95 border-cyan-400/55 hover:border-cyan-300 text-white shadow-cyan-950/50'
+                          : 'bg-cyan-950/85 hover:bg-cyan-900/90 border-cyan-300/75 text-cyan-200 shadow-cyan-500/25'
+                      }`}
+                    >
+                      {isMuted ? (
+                        <>
+                          <VolumeX className="w-4 h-4 text-slate-300 shrink-0" />
+                          <span>Sound Off</span>
+                        </>
+                      ) : (
+                        <>
+                          <Volume2 className="w-4 h-4 text-cyan-300 shrink-0" />
+                          <span>Sound On</span>
+                        </>
+                      )}
+                    </button>
+                  )}
                 </div>
 
                 {/* Subtle bottom glow reflection line */}
                 <div className="h-1 w-full bg-gradient-to-r from-transparent via-cyan-400 to-transparent mt-1 opacity-70" />
-              </div>
-
-              {/* Floating Quality Badge */}
-              <div className="absolute -bottom-5 left-1 sm:-bottom-6 sm:left-4 z-20 px-3 sm:px-4 py-2 sm:py-3 rounded-xl bg-[#090e17]/95 border border-cyan-500/40 backdrop-blur-lg shadow-xl shadow-black/80 flex items-center gap-2.5 sm:gap-3 max-w-[calc(100%-0.5rem)] sm:max-w-none">
-                <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-lg bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400 shrink-0">
-                  <ShieldCheck className="w-4 h-4 sm:w-5 sm:h-5" />
-                </div>
-                <div className="min-w-0">
-                  <div className="text-xs font-bold text-white tracking-wide truncate">ELITE CRAFTSMANSHIP</div>
-                  <div className="text-[10px] sm:text-[11px] text-cyan-400 truncate">Trained • Insured • Passionate</div>
-                </div>
               </div>
 
             </div>

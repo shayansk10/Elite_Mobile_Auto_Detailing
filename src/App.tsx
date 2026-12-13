@@ -29,6 +29,7 @@ import { TermsConditionsPage } from './pages/TermsConditionsPage';
 import { ServiceItem } from './types';
 import { useFooterInView } from './hooks/useFooterInView';
 import { CHRISTMAS_PROMO_NOTE } from './utils/notesHelper';
+import { WinterSnowfall } from './components/WinterSnowfall';
 
 const IS_PROMO_ACTIVE = true;
 
@@ -146,8 +147,10 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#030508] text-slate-100 flex flex-col font-sans selection:bg-cyan-500 selection:text-black w-full max-w-full overflow-x-hidden">
-      
+    <div className="min-h-screen bg-[#030508] text-slate-100 flex flex-col font-sans selection:bg-cyan-500 selection:text-black w-full max-w-full overflow-x-hidden relative">
+      {/* Global Continuous Winter Snowfall Layer (non-interactive) */}
+      <WinterSnowfall />
+
       {/* Top Floating Navbar */}
       <Navbar
         onOpenBooking={openBookingModal}

@@ -9,6 +9,7 @@ import {
   Car
 } from 'lucide-react';
 import christmasHeroImg from '../assets/images/christmas_luxury_detailing_1797096325413.jpg';
+import { SnowDriftCap, ChristmasStringLights, PineBranchAccent } from './WinterDecorations';
 
 interface PromotionalOfferSectionProps {
   onClaimOffer: () => void;
@@ -60,11 +61,21 @@ export const PromotionalOfferSection: React.FC<PromotionalOfferSectionProps> = (
       </div>
 
       <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="relative rounded-3xl bg-gradient-to-br from-[#0a1428]/95 via-[#060c1a]/95 to-[#03060d] border border-cyan-400/40 shadow-[0_28px_80px_-20px_rgba(6,182,212,0.35)] p-5 sm:p-8 lg:p-11 overflow-hidden">
+        <div className="relative rounded-3xl bg-gradient-to-br from-[#0a1428]/95 via-[#060c1a]/95 to-[#03060d] border border-sky-300/45 shadow-[0_28px_80px_-20px_rgba(6,182,212,0.38)] winter-frost-edge p-5 pt-8 sm:p-8 sm:pt-10 lg:p-11 lg:pt-12 overflow-hidden">
           {/* Top Festive Electric-Blue + Crimson Accent Bar */}
           <div className="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-red-600 via-cyan-400 to-red-600 opacity-90" />
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-10 items-center">
+          {/* Dimensional Snow Drift + Icicles along the upper border */}
+          <SnowDriftCap variant="wide" withIcicles className="absolute top-0 inset-x-0 z-20" />
+
+          {/* Twinkling Christmas String Lights below snow rim */}
+          <ChristmasStringLights className="absolute top-2.5 sm:top-3 inset-x-0 z-20 opacity-95" />
+
+          {/* Frosted Pine Branches & Crimson Berries on upper corners (desktop/tablet) */}
+          <PineBranchAccent position="top-left" className="hidden sm:block absolute top-3 left-2 z-10" />
+          <PineBranchAccent position="top-right" className="hidden sm:block absolute top-3 right-2 z-10" />
+
+          <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-10 items-center">
             {/* Left Column: Campaign Copy, Highlights & Pricing */}
             <div className="lg:col-span-7 space-y-5 text-left">
               {/* Top Badges */}

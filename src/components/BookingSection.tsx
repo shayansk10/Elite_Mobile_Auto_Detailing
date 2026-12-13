@@ -21,6 +21,7 @@ import {
   getNotesForServiceChange,
   hasCustomDetailingNote
 } from '../utils/notesHelper';
+import { SnowDriftCap, WinterHeadingFlake } from './WinterDecorations';
 
 interface BookingSectionProps {
   prefillServiceOrPackage?: string;
@@ -188,9 +189,9 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
         
         {/* Section Header */}
         <ScrollReveal variant="fade-up" className="text-center max-w-3xl mx-auto space-y-4 mb-12 sm:mb-14">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-950/60 border border-cyan-500/30 text-cyan-400 text-xs font-semibold uppercase tracking-wider">
-            <Sparkles className="w-3.5 h-3.5" />
-            Direct Mobile Scheduling & Quotes
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-950/60 border border-sky-300/35 text-cyan-400 text-xs font-semibold uppercase tracking-wider">
+            <WinterHeadingFlake className="text-sky-200" />
+            Direct Mobile Scheduling &amp; Quotes
           </div>
           
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-heading font-black text-white tracking-tight">
@@ -208,7 +209,8 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
           <ScrollReveal variant="fade-up" delay={80} className="lg:col-span-4 space-y-6">
             
             {/* Quick Action Box */}
-            <div className="p-5 sm:p-6 rounded-2xl bg-[#060c18] border border-cyan-500/30 shadow-xl space-y-5">
+            <div className="relative p-5 sm:p-6 pt-7 rounded-2xl bg-[#060c18] border border-sky-300/35 shadow-xl winter-frost-edge space-y-5 overflow-hidden">
+              <SnowDriftCap variant="card" withIcicles={false} className="absolute top-0 inset-x-0 z-10 opacity-80" />
               <h3 className="font-heading font-bold text-lg text-white flex items-center gap-2">
                 <Clock className="w-5 h-5 text-cyan-400" />
                 <span>Immediate Scheduling</span>

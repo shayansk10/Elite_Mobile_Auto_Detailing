@@ -9,6 +9,7 @@ import {
 } from 'lucide-react';
 import { BUSINESS_INFO } from '../data/content';
 import { ScrollReveal } from './ScrollReveal';
+import { SnowDriftCap, ChristmasStringLights } from './WinterDecorations';
 
 interface FooterProps {
   onOpenBooking: (serviceName?: string) => void;
@@ -44,12 +45,15 @@ export const Footer: React.FC<FooterProps> = ({
   };
 
   return (
-    <footer id="site-footer" className="bg-[#020306] border-t border-cyan-500/20 pt-16 sm:pt-20 pb-28 lg:pb-12 text-slate-400 relative overflow-hidden w-full max-w-full">
-      
+    <footer id="site-footer" className="bg-[#020306] border-t border-sky-200/20 pt-16 sm:pt-20 pb-28 lg:pb-12 text-slate-400 relative overflow-hidden w-full max-w-full">
+      <SnowDriftCap variant="wide" withIcicles={false} className="hidden md:block absolute top-0 inset-x-0 z-10 opacity-60" />
+
       {/* Top Footer Banner: Big Final Conversion Prompt */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-12 sm:mb-16 w-full">
         <ScrollReveal variant="fade-up" className="w-full">
-          <div className="p-5 sm:p-12 rounded-3xl bg-gradient-to-r from-slate-950 via-[#081220] to-slate-950 border border-cyan-500/40 shadow-2xl flex flex-col md:flex-row items-center justify-between gap-6 sm:gap-8 relative overflow-hidden w-full">
+          <div className="p-5 pt-8 sm:p-12 sm:pt-14 rounded-3xl bg-gradient-to-r from-slate-950 via-[#081220] to-slate-950 border border-sky-300/40 shadow-2xl winter-frost-edge flex flex-col md:flex-row items-center justify-between gap-6 sm:gap-8 relative overflow-hidden w-full">
+            <SnowDriftCap variant="wide" withIcicles className="absolute top-0 inset-x-0 z-20" />
+            <ChristmasStringLights className="hidden sm:flex absolute top-2.5 inset-x-0 z-20 opacity-85" />
             
             <div className="space-y-2 text-center md:text-left relative z-10">
               <span className="text-xs font-mono font-medium text-cyan-400 uppercase tracking-widest block">

@@ -212,10 +212,10 @@
   will-change: opacity, transform;
 }
 
-/* Subtle snowfall motion for seasonal promotional showcase */
+/* Subtle snowfall motion for cards/modals and 3-depth full-site winter snowfall */
 @keyframes snowfallDrift {
   0% {
-    transform: translateY(-12px) translateX(0px);
+    transform: translate3d(0px, -12px, 0);
     opacity: 0;
   }
   15% {
@@ -225,8 +225,58 @@
     opacity: 0.65;
   }
   100% {
-    transform: translateY(340px) translateX(18px);
+    transform: translate3d(18px, 340px, 0);
     opacity: 0;
+  }
+}
+
+@keyframes winterFallFar {
+  0% {
+    transform: translate3d(0px, -4vh, 0);
+  }
+  50% {
+    transform: translate3d(16px, 50vh, 0);
+  }
+  100% {
+    transform: translate3d(-8px, 106vh, 0);
+  }
+}
+
+@keyframes winterFallMid {
+  0% {
+    transform: translate3d(0px, -5vh, 0);
+  }
+  33% {
+    transform: translate3d(-18px, 34vh, 0);
+  }
+  66% {
+    transform: translate3d(20px, 70vh, 0);
+  }
+  100% {
+    transform: translate3d(-6px, 108vh, 0);
+  }
+}
+
+@keyframes winterFallNear {
+  0% {
+    transform: translate3d(0px, -6vh, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(26px, 52vh, 0) rotate(180deg);
+  }
+  100% {
+    transform: translate3d(-14px, 110vh, 0) rotate(360deg);
+  }
+}
+
+@keyframes holidayTwinkle {
+  0%, 100% {
+    opacity: 0.55;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.1);
   }
 }
 
@@ -234,6 +284,36 @@
   animation: snowfallDrift var(--snow-duration, 9s) linear infinite;
   animation-delay: var(--snow-delay, 0s);
   will-change: transform, opacity;
+}
+
+.winter-flake-far {
+  animation: winterFallFar var(--snow-duration, 19s) linear infinite;
+  animation-delay: var(--snow-delay, 0s);
+  will-change: transform;
+}
+
+.winter-flake-mid {
+  animation: winterFallMid var(--snow-duration, 14s) linear infinite;
+  animation-delay: var(--snow-delay, 0s);
+  will-change: transform;
+}
+
+.winter-flake-near {
+  animation: winterFallNear var(--snow-duration, 11.5s) linear infinite;
+  animation-delay: var(--snow-delay, 0s);
+  will-change: transform;
+}
+
+.holiday-bulb {
+  animation: holidayTwinkle 2.8s ease-in-out infinite;
+  animation-delay: var(--bulb-delay, 0s);
+  will-change: transform, opacity;
+}
+
+.winter-frost-edge {
+  box-shadow:
+    inset 0 1px 0 rgba(240, 249, 255, 0.28),
+    0 0 28px -10px rgba(56, 189, 248, 0.24);
 }
 
 /* ==========================================================================
@@ -245,6 +325,10 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+
+  .winter-snow-overlay {
+    display: none !important;
   }
 
   .reveal-base,
@@ -262,7 +346,11 @@
   .popup-card-scale,
   .animate-subtle-float,
   .animate-pulse-glow,
-  .animate-snowfall {
+  .animate-snowfall,
+  .winter-flake-far,
+  .winter-flake-mid,
+  .winter-flake-near,
+  .holiday-bulb {
     opacity: 1 !important;
     transform: none !important;
     transition: none !important;

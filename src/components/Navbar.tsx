@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Menu, X, MessageSquare, Calendar, ChevronRight } from 'lucide-react';
 import { BUSINESS_INFO } from '../data/content';
+import { NavbarHeavySnow } from './WinterDecorations';
 
 interface NavbarProps {
   onOpenBooking: (prefillPackage?: string) => void;
@@ -187,13 +188,16 @@ export const Navbar: React.FC<NavbarProps> = ({
     <>
       <header
         id="site-header"
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 overflow-hidden ${
           isScrolled
-            ? 'bg-[#030508]/95 backdrop-blur-md border-b border-cyan-500/20 py-2.5 shadow-2xl shadow-cyan-950/20'
-            : 'bg-gradient-to-b from-black/90 via-black/50 to-transparent py-4'
+            ? 'bg-[#030508]/95 backdrop-blur-md border-b border-cyan-500/20 pt-5 pb-2.5 shadow-2xl shadow-cyan-950/20'
+            : 'bg-gradient-to-b from-black/90 via-black/50 to-transparent pt-6 pb-3.5'
         }`}
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Heavy Dimensional Snow Accumulation & Icicles along top navbar edge */}
+        <NavbarHeavySnow />
+
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-20">
           <div className="flex items-center justify-between">
             {/* Left: Text-only Brand Branding (NO logo image as requested) */}
             <a

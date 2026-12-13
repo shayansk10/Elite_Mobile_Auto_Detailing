@@ -9,6 +9,7 @@ import {
 import { ServiceItem } from '../types';
 import { ScrollReveal } from './ScrollReveal';
 import { CustomDetailingSection } from './CustomDetailingSection';
+import { SnowDriftCap, WinterHeadingFlake } from './WinterDecorations';
 
 interface ServicesSectionProps {
   onSelectServiceForBooking: (serviceName: string, notes?: string) => void;
@@ -49,7 +50,10 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
   ];
 
   return (
-    <section id="services" className="py-20 sm:py-24 bg-[#05080e] relative border-t border-slate-900 overflow-hidden w-full max-w-full">
+    <section id="services" className="py-20 sm:py-24 bg-[#05080e] relative border-t border-sky-200/20 overflow-hidden w-full max-w-full">
+      {/* Subtle dimensional snow accumulation along section top border */}
+      <SnowDriftCap variant="wide" withIcicles className="absolute top-0 inset-x-0 z-10 opacity-90" />
+
       {/* Background glow accents */}
       <div className="absolute top-1/3 left-0 w-96 h-96 bg-cyan-600/5 rounded-full blur-3xl pointer-events-none max-w-full" />
       <div className="absolute bottom-1/4 right-0 w-96 h-96 bg-blue-600/5 rounded-full blur-3xl pointer-events-none max-w-full" />
@@ -58,8 +62,8 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
         
         {/* Section Header */}
         <ScrollReveal variant="fade-up" className="text-center max-w-3xl mx-auto space-y-4 mb-16">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-950/60 border border-cyan-500/30 text-cyan-400 text-xs font-semibold uppercase tracking-wider">
-            <Sparkles className="w-3.5 h-3.5" />
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-950/60 border border-sky-300/35 text-cyan-400 text-xs font-semibold uppercase tracking-wider winter-frost-edge">
+            <WinterHeadingFlake className="text-sky-200" />
             Precision Detailing Services
           </div>
           
@@ -225,8 +229,10 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
         <ScrollReveal variant="fade-up" delay={220} className="flex flex-col h-full">
           <div
             id="service-card-custom"
-            className="group relative rounded-2xl bg-gradient-to-b from-[#0a0f18] to-[#04070c] border border-cyan-500/30 hover:border-cyan-400/60 p-6 sm:p-7 flex flex-col justify-between transition-all duration-300 hover:shadow-2xl hover:shadow-cyan-950/50 h-full flex-1"
+            className="group relative rounded-2xl bg-gradient-to-b from-[#0a0f18] to-[#04070c] border border-sky-300/35 hover:border-cyan-400/60 p-6 sm:p-7 flex flex-col justify-between transition-all duration-300 hover:shadow-2xl hover:shadow-cyan-950/50 winter-frost-edge h-full flex-1 overflow-hidden"
           >
+            {/* Snow cap resting along featured card top edge */}
+            <SnowDriftCap variant="card" withIcicles={false} className="absolute top-0 inset-x-0 z-10 opacity-85" />
             {/* Top edge glow accent */}
             <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-cyan-400 to-transparent opacity-40 group-hover:opacity-100 transition-opacity rounded-t-2xl" />
 

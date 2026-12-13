@@ -7,6 +7,7 @@ import {
 import { REVIEWS_DATA } from '../data/content';
 import { ReviewItem } from '../types';
 import { ScrollReveal } from './ScrollReveal';
+import { SnowDriftCap, WinterHeadingFlake } from './WinterDecorations';
 
 interface ReviewsSectionProps {
   onOpenBooking?: () => void;
@@ -17,7 +18,8 @@ export const ReviewsSection: React.FC<ReviewsSectionProps> = () => {
   const displayedReviews: ReviewItem[] = REVIEWS_DATA.slice(0, 3);
 
   return (
-    <section id="reviews" className="py-20 sm:py-24 bg-[#05080e] relative border-t border-slate-900 overflow-hidden">
+    <section id="reviews" className="py-20 sm:py-24 bg-[#05080e] relative border-t border-sky-200/20 overflow-hidden">
+      <SnowDriftCap variant="wide" withIcicles={false} className="hidden md:block absolute top-0 inset-x-0 z-10 opacity-75" />
       {/* Subtle background ambient blue glow */}
       <div className="absolute top-1/3 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-cyan-600/5 blur-[120px] pointer-events-none rounded-full" />
 
@@ -25,8 +27,8 @@ export const ReviewsSection: React.FC<ReviewsSectionProps> = () => {
         
         {/* Section Header */}
         <ScrollReveal variant="fade-up" className="text-center max-w-3xl mx-auto space-y-4 mb-14 sm:mb-16">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyan-950/60 border border-cyan-500/30 text-cyan-400 text-xs font-semibold uppercase tracking-wider shadow-sm shadow-cyan-950/30">
-            <ShieldCheck className="w-3.5 h-3.5" />
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyan-950/60 border border-sky-300/35 text-cyan-400 text-xs font-semibold uppercase tracking-wider shadow-sm shadow-cyan-950/30">
+            <WinterHeadingFlake className="text-sky-200" />
             Client Satisfaction
           </div>
 

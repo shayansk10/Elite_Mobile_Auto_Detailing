@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import { WHY_ELITE_POINTS } from '../data/content';
 import { ScrollReveal } from './ScrollReveal';
+import { SnowDriftCap, WinterHeadingFlake } from './WinterDecorations';
 
 interface WhyEliteSectionProps {
   onOpenBooking?: () => void;
@@ -42,13 +43,14 @@ export const WhyEliteSection: React.FC<WhyEliteSectionProps> = ({
   };
 
   return (
-    <section id="why-elite" className="py-20 sm:py-24 bg-[#05080e] relative border-t border-slate-900 overflow-hidden w-full max-w-full">
+    <section id="why-elite" className="py-20 sm:py-24 bg-[#05080e] relative border-t border-sky-200/15 overflow-hidden w-full max-w-full">
+      <SnowDriftCap variant="wide" withIcicles={false} className="hidden md:block absolute top-0 inset-x-0 z-10 opacity-65" />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
         
         {/* Section Header */}
         <ScrollReveal variant="fade-up" className="text-center max-w-3xl mx-auto space-y-4 mb-12 sm:mb-16">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-950/60 border border-cyan-500/30 text-cyan-400 text-xs font-semibold uppercase tracking-wider">
-            <Sparkles className="w-3.5 h-3.5" />
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-950/60 border border-sky-300/30 text-cyan-400 text-xs font-semibold uppercase tracking-wider">
+            <WinterHeadingFlake className="text-sky-200" />
             The Elite Standard
           </div>
 

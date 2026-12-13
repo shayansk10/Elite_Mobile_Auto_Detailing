@@ -8,6 +8,7 @@ import {
   Tag
 } from 'lucide-react';
 import christmasHeroImg from '../assets/images/christmas_luxury_detailing_1797096325413.jpg';
+import { SnowDriftCap, ChristmasStringLights, PineBranchAccent } from './WinterDecorations';
 
 const SESSION_STORAGE_KEY = 'elite_christmas_promo_dismissed';
 
@@ -130,8 +131,11 @@ export const PromoOfferModal: React.FC<PromoOfferModalProps> = ({
           ))}
         </div>
 
-        {/* Festive Neon Top Trim */}
+        {/* Festive Neon Top Trim & Snow Drift Rim */}
         <div className="h-1 w-full bg-gradient-to-r from-red-600 via-cyan-400 to-red-600 relative z-20" />
+        <SnowDriftCap variant="card" withIcicles={false} className="absolute top-0 inset-x-0 z-20" />
+        <ChristmasStringLights compact className="absolute top-2 inset-x-0 z-20 opacity-90" />
+        <PineBranchAccent position="top-left" className="hidden sm:block absolute top-1 left-0 z-10 scale-75 origin-top-left opacity-80" />
 
         {/* Top-Right Close Button */}
         <button
