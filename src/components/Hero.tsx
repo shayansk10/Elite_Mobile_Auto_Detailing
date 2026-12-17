@@ -9,122 +9,44 @@ interface HeroProps {
   onViewServices: () => void;
 }
 
-const SESSION_SOUND_PREF_KEY = 'elite_hero_video_sound_pref';
-
-const getInitialSoundPreference = (): 'on' | 'off' => {
-  try {
-    const saved = sessionStorage.getItem(SESSION_SOUND_PREF_KEY);
-    if (saved === 'off') return 'off';
-  } catch {
-    // Ignore sessionStorage restrictions
-  }
-  return 'on';
-};
-
-const saveSoundPreference = (pref: 'on' | 'off') => {
-  try {
-    sessionStorage.setItem(SESSION_SOUND_PREF_KEY, pref);
-  } catch {
-    // Ignore sessionStorage restrictions
-  }
-};
-
 export const Hero: React.FC<HeroProps> = ({ onBookDetail, onViewServices }) => {
   const videoRef = useRef<HTMLVideoElement>(null);
-  const [isMuted, setIsMuted] = useState<boolean>(() => getInitialSoundPreference() === 'off');
-  const [autoplayBlocked, setAutoplayBlocked] = useState<boolean>(false);
+  const [isMuted, setIsMuted] = useState<boolean>(true);
 
   useEffect(() => {
     const videoEl = videoRef.current;
     if (!videoEl) return;
 
-    let cancelled = false;
-    const pref = getInitialSoundPreference();
-
-    const startPlayback = async () => {
-      videoEl.volume = 0.7;
-
-      if (pref === 'off') {
-        videoEl.muted = true;
-        setIsMuted(true);
-        setAutoplayBlocked(false);
-        try {
-          await videoEl.play();
-        } catch {
-          // Ignore browser playback error when muted
-        }
-        return;
-      }
-
-      // Audio ON by default: attempt autoplay with original sound first
-      videoEl.muted = false;
-      try {
-        await videoEl.play();
-        if (!cancelled) {
-          const actuallyMuted = videoEl.muted || videoEl.volume === 0 || videoEl.paused;
-          setIsMuted(actuallyMuted);
-          setAutoplayBlocked(actuallyMuted);
-        }
-      } catch {
-        // Browser blocked unmuted autoplay -> start muted and show "TAP TO ENABLE SOUND"
-        if (cancelled) return;
-        videoEl.muted = true;
-        setIsMuted(true);
-        setAutoplayBlocked(true);
-        try {
-          await videoEl.play();
-        } catch {
-          // Ignore fallback playback rejection
-        }
-      }
-    };
-
-    startPlayback();
-
-    return () => {
-      cancelled = true;
-    };
-  }, []);
-
-  const handleEnableSound = () => {
-    const videoEl = videoRef.current;
-    if (!videoEl) return;
-
-    videoEl.muted = false;
+    // Always start muted on load so browser autoplay works silently without forcing sound
+    videoEl.defaultMuted = true;
+    videoEl.muted = true;
     videoEl.volume = 0.7;
     const playAttempt = videoEl.play();
-    setIsMuted(false);
-    setAutoplayBlocked(false);
-    saveSoundPreference('on');
     if (playAttempt !== undefined) {
       playAttempt.catch(() => {
-        videoEl.muted = true;
-        setIsMuted(true);
-        setAutoplayBlocked(true);
-        videoEl.play().catch(() => {});
+        // Ignore browser autoplay policy rejection cleanly
       });
     }
-  };
+  }, []);
 
   const handleToggleSound = () => {
     const videoEl = videoRef.current;
     if (!videoEl) return;
 
     const nextMuted = !isMuted;
-    // Apply synchronously inside user click/tap so iOS Safari and mobile Chrome allow audio playback
+    // Apply synchronously inside user click/tap so desktop and mobile browsers allow audio
     videoEl.muted = nextMuted;
     if (!nextMuted) {
       videoEl.volume = 0.7;
-      videoEl.play().catch(() => {
-        videoEl.muted = true;
-        setIsMuted(true);
-        setAutoplayBlocked(true);
-        saveSoundPreference('off');
-      });
+      const playAttempt = videoEl.play();
+      if (playAttempt !== undefined) {
+        playAttempt.catch(() => {
+          videoEl.muted = true;
+          setIsMuted(true);
+        });
+      }
     }
     setIsMuted(nextMuted);
-    setAutoplayBlocked(false);
-    saveSoundPreference(nextMuted ? 'off' : 'on');
   };
 
   return (
@@ -266,6 +188,7 @@ export const Hero: React.FC<HeroProps> = ({ onBookDetail, onViewServices }) => {
                   <video
                     ref={videoRef}
                     id="hero-showroom-video"
+                    autoPlay
                     muted={isMuted}
                     loop
                     playsInline
@@ -276,11 +199,7 @@ export const Hero: React.FC<HeroProps> = ({ onBookDetail, onViewServices }) => {
                     onVolumeChange={() => {
                       const videoEl = videoRef.current;
                       if (!videoEl) return;
-                      const nowMuted = videoEl.muted || videoEl.volume === 0;
-                      setIsMuted(nowMuted);
-                      if (!nowMuted) {
-                        setAutoplayBlocked(false);
-                      }
+                      setIsMuted(videoEl.muted || videoEl.volume === 0);
                     }}
                     aria-label="Elite Mobile Auto Detailing showroom finish showcase video"
                     className="w-full h-full object-cover object-center block pointer-events-none select-none"
@@ -291,43 +210,31 @@ export const Hero: React.FC<HeroProps> = ({ onBookDetail, onViewServices }) => {
                     />
                   </video>
 
-                  {autoplayBlocked && isMuted ? (
-                    <button
-                      id="hero-video-enable-sound-btn"
-                      type="button"
-                      onClick={handleEnableSound}
-                      aria-label="Tap to enable video sound"
-                      className="absolute bottom-3 left-1/2 -translate-x-1/2 z-30 inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-black/85 hover:bg-slate-950 border border-cyan-400/75 hover:border-cyan-300 text-white font-heading font-extrabold text-[11px] sm:text-xs tracking-wider uppercase shadow-[0_0_24px_rgba(34,211,238,0.35)] backdrop-blur-md transition-all duration-200 active:scale-95 cursor-pointer whitespace-nowrap"
-                    >
-                      <Volume2 className="w-4 h-4 text-cyan-300 shrink-0" />
-                      <span>TAP TO ENABLE SOUND</span>
-                    </button>
-                  ) : (
-                    <button
-                      id="hero-video-sound-toggle"
-                      type="button"
-                      onClick={handleToggleSound}
-                      aria-pressed={!isMuted}
-                      aria-label={isMuted ? 'Turn video sound on' : 'Turn video sound off'}
-                      className={`absolute bottom-3 right-3 z-30 inline-flex items-center gap-2 px-3.5 py-2 rounded-full backdrop-blur-md border text-xs font-heading font-bold tracking-wider uppercase shadow-lg transition-all duration-200 active:scale-95 cursor-pointer whitespace-nowrap ${
-                        isMuted
-                          ? 'bg-black/80 hover:bg-black/95 border-cyan-400/55 hover:border-cyan-300 text-white shadow-cyan-950/50'
-                          : 'bg-cyan-950/85 hover:bg-cyan-900/90 border-cyan-300/75 text-cyan-200 shadow-cyan-500/25'
-                      }`}
-                    >
-                      {isMuted ? (
-                        <>
-                          <VolumeX className="w-4 h-4 text-slate-300 shrink-0" />
-                          <span>Sound Off</span>
-                        </>
-                      ) : (
-                        <>
-                          <Volume2 className="w-4 h-4 text-cyan-300 shrink-0" />
-                          <span>Sound On</span>
-                        </>
-                      )}
-                    </button>
-                  )}
+                  {/* Compact Bottom-Right Sound Toggle (leaves all video text unobstructed) */}
+                  <button
+                    id="hero-video-sound-toggle"
+                    type="button"
+                    onClick={handleToggleSound}
+                    aria-pressed={!isMuted}
+                    aria-label={isMuted ? 'Turn video sound on' : 'Turn video sound off'}
+                    className={`absolute bottom-2 right-2 sm:bottom-2.5 sm:right-2.5 z-30 inline-flex items-center gap-1 px-2.5 py-1 rounded-full backdrop-blur-md border text-[10px] font-heading font-bold tracking-wider uppercase shadow-md transition-all duration-200 active:scale-95 cursor-pointer whitespace-nowrap before:content-[''] before:absolute before:-inset-2 ${
+                      isMuted
+                        ? 'bg-black/80 hover:bg-black/95 border-cyan-500/50 hover:border-cyan-400 text-slate-200 hover:text-white shadow-black/60'
+                        : 'bg-black/85 hover:bg-black/95 border-cyan-400/80 text-cyan-300 shadow-[0_0_12px_rgba(34,211,238,0.3)]'
+                    }`}
+                  >
+                    {isMuted ? (
+                      <>
+                        <VolumeX className="w-3 h-3 text-cyan-400/80 shrink-0" />
+                        <span>SOUND OFF</span>
+                      </>
+                    ) : (
+                      <>
+                        <Volume2 className="w-3 h-3 text-cyan-300 shrink-0" />
+                        <span>SOUND ON</span>
+                      </>
+                    )}
+                  </button>
                 </div>
 
                 {/* Subtle bottom glow reflection line */}
