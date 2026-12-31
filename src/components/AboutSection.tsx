@@ -24,6 +24,8 @@ export const AboutSection: React.FC = () => {
                       alt="Official Elite Mobile Auto Detailing Brand Emblem"
                       width={320}
                       height={320}
+                      loading="lazy"
+                      decoding="async"
                       className="w-32 h-32 min-[375px]:w-36 min-[375px]:h-36 min-[430px]:w-40 min-[430px]:h-40 sm:w-80 sm:h-80 aspect-square max-w-full object-cover rounded-full select-none"
                       referrerPolicy="no-referrer"
                     />

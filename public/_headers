@@ -1,0 +1,33 @@
+# HTML always revalidates so visitors receive updates promptly
+/index.html
+  Cache-Control: public, max-age=0, must-revalidate
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+
+/
+  Cache-Control: public, max-age=0, must-revalidate
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+
+# Cache media, images, and static assets so mobile & Instagram in-app browsers don't re-download every visit
+/assets/*
+  Cache-Control: public, max-age=2592000
+  X-Content-Type-Options: nosniff
+
+/*.mp4
+  Accept-Ranges: bytes
+  Cache-Control: public, max-age=2592000
+
+/assets/*.mp4
+  Accept-Ranges: bytes
+  Cache-Control: public, max-age=2592000
+
+/assets/aistudio/*.mp4
+  Accept-Ranges: bytes
+  Cache-Control: public, max-age=2592000
+
+/elite-logo.jpg
+  Cache-Control: public, max-age=604800
+
+/favicon.jpg
+  Cache-Control: public, max-age=604800

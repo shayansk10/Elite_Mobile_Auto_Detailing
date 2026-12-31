@@ -26,11 +26,19 @@ export const ScrollReveal: React.FC<ScrollRevealProps> = ({
   const [isComplete, setIsComplete] = useState(false);
 
   useEffect(() => {
-    // Respect user's motion preference immediately
-    if (typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      setIsRevealed(true);
-      setIsComplete(true);
-      return;
+    // Respect user's motion preference immediately (guarded for older WebViews)
+    try {
+      if (
+        typeof window !== 'undefined' &&
+        typeof window.matchMedia === 'function' &&
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      ) {
+        setIsRevealed(true);
+        setIsComplete(true);
+        return;
+      }
+    } catch {
+      // Ignore matchMedia errors in restricted browsers
     }
 
     if (typeof window === 'undefined' || !('IntersectionObserver' in window)) {

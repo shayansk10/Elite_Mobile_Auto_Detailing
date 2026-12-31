@@ -4,6 +4,10 @@ export function useFooterInView(targetId = 'site-footer'): boolean {
   const [isFooterVisible, setIsFooterVisible] = useState(false);
 
   useEffect(() => {
+    if (typeof window === 'undefined' || !('IntersectionObserver' in window)) {
+      return;
+    }
+
     const footerEl = document.getElementById(targetId);
     if (!footerEl) return;
 

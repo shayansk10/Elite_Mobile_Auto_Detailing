@@ -2,9 +2,10 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Calendar, ArrowRight, ShieldCheck, Sparkles, MapPin, CheckCircle2, Volume2, VolumeX, Play, Loader2, RotateCcw } from 'lucide-react';
 import { BUSINESS_INFO } from '../data/content';
 import { ScrollReveal } from './ScrollReveal';
-import { SnowDriftCap, ChristmasStringLights, WinterHeadingFlake } from './WinterDecorations';
 import showroomVideo from '../assets/videos/Elite_Commercial_Landscape_25s_ad230262.mp4';
-import heroCarPoster from '../assets/images/hero_car_detailing_1790092891302.jpg';
+
+const FALLBACK_VIDEO_URL = '/assets/aistudio/Elite_Commercial_Landscape_25s_ad230262.mp4';
+const HERO_POSTER_URL = '/assets/hero_car_detailing_1790092891302.jpg';
 
 interface HeroProps {
   onBookDetail: () => void;
@@ -63,10 +64,30 @@ export const Hero: React.FC<HeroProps> = ({ onBookDetail, onViewServices }) => {
     videoEl.setAttribute('webkit-playsinline', 'true');
     videoEl.volume = 0.7;
 
-    if (videoEl.readyState >= 3 && !videoEl.paused) {
-      setIsLoading(false);
-    } else {
+    let cancelled = false;
+    let startTimer: ReturnType<typeof setTimeout> | null = null;
+    let rafId: number | null = null;
+
+    // Defer starting the 9.9MB video download until after first paint so
+    // initial page rendering never blocks or spikes memory in Instagram's in-app browser.
+    const startWhenReady = () => {
+      if (cancelled || !videoEl) return;
+      if (videoEl.readyState >= 3 && !videoEl.paused) {
+        setIsLoading(false);
+        return;
+      }
+      if (videoEl.preload === 'none') {
+        videoEl.preload = 'metadata';
+      }
       void attemptPlayback(true);
+    };
+
+    if (typeof window !== 'undefined' && typeof window.requestAnimationFrame === 'function') {
+      rafId = window.requestAnimationFrame(() => {
+        startTimer = setTimeout(startWhenReady, 150);
+      });
+    } else {
+      startTimer = setTimeout(startWhenReady, 200);
     }
 
     // Resume playback when video enters viewport (handles mobile below-the-fold ScrollReveal)
@@ -91,6 +112,11 @@ export const Hero: React.FC<HeroProps> = ({ onBookDetail, onViewServices }) => {
     document.addEventListener('visibilitychange', handleVisibilityChange);
 
     return () => {
+      cancelled = true;
+      if (rafId !== null && typeof window !== 'undefined' && typeof window.cancelAnimationFrame === 'function') {
+        window.cancelAnimationFrame(rafId);
+      }
+      if (startTimer) clearTimeout(startTimer);
       if (observer) observer.disconnect();
       document.removeEventListener('visibilitychange', handleVisibilityChange);
     };
@@ -157,9 +183,9 @@ export const Hero: React.FC<HeroProps> = ({ onBookDetail, onViewServices }) => {
       id="hero-section"
       className="relative min-h-[92vh] lg:min-h-screen flex items-center justify-center pt-24 pb-16 overflow-hidden bg-[#030508]"
     >
-      {/* Background radial blue ambient gradients */}
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] sm:w-[900px] h-[500px] bg-gradient-to-tr from-cyan-600/15 via-blue-600/10 to-transparent rounded-full blur-[140px] pointer-events-none" />
-      <div className="absolute top-1/2 right-0 w-[400px] h-[400px] bg-cyan-500/10 rounded-full blur-[120px] pointer-events-none" />
+      {/* Background radial blue ambient gradients (lighter blur on mobile to reduce GPU memory) */}
+      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[480px] sm:w-[900px] h-[420px] sm:h-[500px] bg-gradient-to-tr from-cyan-600/15 via-blue-600/10 to-transparent rounded-full blur-3xl sm:blur-[120px] pointer-events-none" />
+      <div className="absolute top-1/2 right-0 w-[300px] sm:w-[400px] h-[300px] sm:h-[400px] bg-cyan-500/10 rounded-full blur-3xl sm:blur-[110px] pointer-events-none" />
       
       {/* Subtle grid pattern overlay */}
       <div
@@ -177,8 +203,8 @@ export const Hero: React.FC<HeroProps> = ({ onBookDetail, onViewServices }) => {
           <ScrollReveal variant="fade-up" delay={80} className="lg:col-span-7 text-center lg:text-left space-y-6">
             
             {/* Small Brand Pill / Trust Marker */}
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900/90 border border-sky-300/35 text-cyan-400 text-xs sm:text-sm font-medium tracking-wide shadow-lg shadow-cyan-950/40 winter-frost-edge">
-              <WinterHeadingFlake className="text-sky-200" />
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900/90 border border-cyan-500/30 text-cyan-400 text-xs sm:text-sm font-medium tracking-wide shadow-lg shadow-cyan-950/40">
+              <Sparkles className="w-3.5 h-3.5 text-cyan-400 shrink-0" />
               <span className="text-white font-semibold">ELITE MOBILE AUTO DETAILING</span>
               <span className="text-slate-500">•</span>
               <span className="text-slate-300">We Come To You</span>
@@ -274,17 +300,8 @@ export const Hero: React.FC<HeroProps> = ({ onBookDetail, onViewServices }) => {
           <ScrollReveal variant="fade-scale" delay={180} className="lg:col-span-5 relative">
             <div className="relative mx-auto max-w-md lg:max-w-none">
               
-              {/* Electric blue glow container with winter frost rim & snow drift cap */}
-              <div className="relative rounded-2xl overflow-hidden border border-sky-300/35 bg-gradient-to-b from-slate-900 to-black p-2 shadow-2xl shadow-cyan-950/50 winter-frost-edge group">
-                <SnowDriftCap
-                  variant="card"
-                  withIcicles
-                  className="absolute top-0 left-0 right-0 z-20"
-                />
-                <ChristmasStringLights
-                  compact
-                  className="hidden sm:flex absolute top-2 inset-x-0 z-20 opacity-85"
-                />
+              {/* Electric blue glow container */}
+              <div className="relative rounded-2xl overflow-hidden border border-cyan-500/30 bg-gradient-to-b from-slate-900 to-black p-2 shadow-2xl shadow-cyan-950/50 group">
 
                 {/* Video showcase */}
                 <div className="relative aspect-[4/3] rounded-xl overflow-hidden bg-[#040a16]">
@@ -295,10 +312,10 @@ export const Hero: React.FC<HeroProps> = ({ onBookDetail, onViewServices }) => {
                     muted={isMuted}
                     loop
                     playsInline
-                    preload="auto"
+                    preload="metadata"
                     disablePictureInPicture
                     controlsList="nodownload noplaybackrate noremoteplayback"
-                    poster={heroCarPoster}
+                    poster={HERO_POSTER_URL}
                     onLoadedData={() => {
                       const videoEl = videoRef.current;
                       if (videoEl && videoEl.paused) {
@@ -341,7 +358,7 @@ export const Hero: React.FC<HeroProps> = ({ onBookDetail, onViewServices }) => {
                   >
                     <source src={showroomVideo} type="video/mp4" />
                     <source
-                      src="/assets/aistudio/Elite_Commercial_Landscape_25s_ad230262.mp4"
+                      src={FALLBACK_VIDEO_URL}
                       type="video/mp4"
                       onError={handleMediaError}
                     />

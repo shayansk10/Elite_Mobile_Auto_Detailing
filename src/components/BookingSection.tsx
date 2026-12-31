@@ -21,7 +21,6 @@ import {
   getNotesForServiceChange,
   hasCustomDetailingNote
 } from '../utils/notesHelper';
-import { SnowDriftCap, WinterHeadingFlake } from './WinterDecorations';
 
 interface BookingSectionProps {
   prefillServiceOrPackage?: string;
@@ -183,14 +182,14 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
   return (
     <section id="contact" className="py-20 sm:py-24 bg-[#030508] relative border-t border-slate-900 overflow-hidden w-full max-w-full">
       {/* Background ambient lighting */}
-      <div className="absolute top-1/2 left-1/3 w-[600px] h-[600px] bg-cyan-600/10 rounded-full blur-[160px] pointer-events-none max-w-full" />
+      <div className="absolute top-1/2 left-1/3 w-[340px] sm:w-[600px] h-[340px] sm:h-[600px] bg-cyan-600/10 rounded-full blur-3xl sm:blur-[140px] pointer-events-none max-w-full" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
         
         {/* Section Header */}
         <ScrollReveal variant="fade-up" className="text-center max-w-3xl mx-auto space-y-4 mb-12 sm:mb-14">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-950/60 border border-sky-300/35 text-cyan-400 text-xs font-semibold uppercase tracking-wider">
-            <WinterHeadingFlake className="text-sky-200" />
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-950/60 border border-cyan-500/30 text-cyan-400 text-xs font-semibold uppercase tracking-wider">
+            <Sparkles className="w-3.5 h-3.5 text-cyan-400 shrink-0" />
             Direct Mobile Scheduling &amp; Quotes
           </div>
           
@@ -209,8 +208,7 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
           <ScrollReveal variant="fade-up" delay={80} className="lg:col-span-4 space-y-6">
             
             {/* Quick Action Box */}
-            <div className="relative p-5 sm:p-6 pt-7 rounded-2xl bg-[#060c18] border border-sky-300/35 shadow-xl winter-frost-edge space-y-5 overflow-hidden">
-              <SnowDriftCap variant="card" withIcicles={false} className="absolute top-0 inset-x-0 z-10 opacity-80" />
+            <div className="relative p-5 sm:p-6 rounded-2xl bg-[#060c18] border border-cyan-500/30 shadow-xl space-y-5 overflow-hidden">
               <h3 className="font-heading font-bold text-lg text-white flex items-center gap-2">
                 <Clock className="w-5 h-5 text-cyan-400" />
                 <span>Immediate Scheduling</span>

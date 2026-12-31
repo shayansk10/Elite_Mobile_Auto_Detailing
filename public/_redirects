@@ -1,0 +1,2 @@
+# Netlify SPA fallback so direct visits to /privacy-policy and /terms-conditions return 200 instead of 404
+/*    /index.html   200

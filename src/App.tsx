@@ -20,18 +20,11 @@ import { MobileStickyBar } from './components/MobileStickyBar';
 import { FloatingTextButton } from './components/FloatingTextButton';
 import { ServiceDetailModal } from './components/Modals';
 import { BookingModal } from './components/BookingModal';
-import { PromoOfferModal } from './components/PromoOfferModal';
-import { PromotionalOfferSection } from './components/PromotionalOfferSection';
-import { FloatingPromoButton } from './components/FloatingPromoButton';
 import { ZipAvailabilityModal } from './components/ZipAvailabilityModal';
 import { PrivacyPolicyPage } from './pages/PrivacyPolicyPage';
 import { TermsConditionsPage } from './pages/TermsConditionsPage';
 import { ServiceItem } from './types';
 import { useFooterInView } from './hooks/useFooterInView';
-import { CHRISTMAS_PROMO_NOTE } from './utils/notesHelper';
-import { WinterSnowfall } from './components/WinterSnowfall';
-
-const IS_PROMO_ACTIVE = true;
 
 export default function App() {
   const [currentPage, setCurrentPage] = useState<'home' | 'privacy' | 'terms'>('home');
@@ -39,15 +32,12 @@ export default function App() {
   const [isBookingModalOpen, setIsBookingModalOpen] = useState(false);
   const [bookingPrefillService, setBookingPrefillService] = useState<string | undefined>(undefined);
   const [bookingPrefillNotes, setBookingPrefillNotes] = useState<string | undefined>(undefined);
-  const [isBookingChristmasPromo, setIsBookingChristmasPromo] = useState(false);
   const [isZipModalOpen, setIsZipModalOpen] = useState(false);
   const [confirmedZipCode, setConfirmedZipCode] = useState<string>('');
-  const [isPromoModalOpen, setIsPromoModalOpen] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const isFooterVisible = useFooterInView('site-footer');
   const isAnyModalOpen =
     isBookingModalOpen ||
-    isPromoModalOpen ||
     isZipModalOpen ||
     selectedServiceModal !== null;
   const shouldHideFloatingButtons = isFooterVisible || isMobileMenuOpen || isAnyModalOpen;
@@ -79,17 +69,29 @@ export default function App() {
 
   const navigateTo = (page: 'home' | 'privacy' | 'terms', sectionHref?: string) => {
     setCurrentPage(page);
+    const safePushHash = (hash: string) => {
+      try {
+        window.history.pushState({}, '', hash);
+      } catch {
+        try {
+          window.location.hash = hash;
+        } catch {
+          // Ignore navigation state errors in restricted WebViews
+        }
+      }
+    };
+
     if (page === 'privacy') {
       document.title = 'Privacy Policy | Elite Mobile Auto Detailing';
-      window.history.pushState({}, '', '#privacy-policy');
+      safePushHash('#privacy-policy');
       window.scrollTo({ top: 0, behavior: 'smooth' });
     } else if (page === 'terms') {
       document.title = 'Terms & Conditions | Elite Mobile Auto Detailing';
-      window.history.pushState({}, '', '#terms-conditions');
+      safePushHash('#terms-conditions');
       window.scrollTo({ top: 0, behavior: 'smooth' });
     } else {
       document.title = 'Elite Mobile Auto Detailing | Professional Car & Mobile Auto Detailing';
-      window.history.pushState({}, '', '#');
+      safePushHash('#');
       if (sectionHref && sectionHref !== '#') {
         setTimeout(() => {
           const el = document.querySelector(sectionHref);
@@ -107,17 +109,11 @@ export default function App() {
 
   const openBookingModal = (
     serviceOrPackageName?: string,
-    notes?: string,
-    christmasPromo = false
+    notes?: string
   ) => {
     setBookingPrefillService(serviceOrPackageName);
     setBookingPrefillNotes(notes);
-    setIsBookingChristmasPromo(christmasPromo);
     setIsBookingModalOpen(true);
-  };
-
-  const openChristmasClaimForm = () => {
-    openBookingModal('Exterior & Interior Both', CHRISTMAS_PROMO_NOTE, true);
   };
 
   const handleZipAvailabilityConfirmed = (zip: string) => {
@@ -148,9 +144,6 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-[#030508] text-slate-100 flex flex-col font-sans selection:bg-cyan-500 selection:text-black w-full max-w-full overflow-x-hidden relative">
-      {/* Global Continuous Winter Snowfall Layer (non-interactive) */}
-      <WinterSnowfall />
-
       {/* Top Floating Navbar */}
       <Navbar
         onOpenBooking={openBookingModal}
@@ -186,11 +179,6 @@ export default function App() {
 
             {/* High-Impact Before & After Section (Interactive Slider) */}
             <BeforeAfterSection onOpenBooking={(finishTitle) => openBookingModal(finishTitle)} />
-
-            {/* Dedicated Christmas Special Offer Section ($199 Exterior & Interior Both) */}
-            {IS_PROMO_ACTIVE && (
-              <PromotionalOfferSection onClaimOffer={openChristmasClaimForm} />
-            )}
 
             {/* Client Reviews Section */}
             <ReviewsSection onOpenBooking={() => openBookingModal()} />
@@ -245,25 +233,15 @@ export default function App() {
       {/* Global Floating TEXT US Button */}
       <FloatingTextButton isHidden={shouldHideFloatingButtons} />
 
-      {/* Global Floating Christmas Special Shortcut Button */}
-      {IS_PROMO_ACTIVE && (
-        <FloatingPromoButton
-          onClaimOffer={() => setIsPromoModalOpen(true)}
-          isHidden={shouldHideFloatingButtons}
-        />
-      )}
-
       {/* Premium Booking & Estimate Popup Modal */}
       <BookingModal
         isOpen={isBookingModalOpen}
         onClose={() => {
           setIsBookingModalOpen(false);
           setBookingPrefillNotes(undefined);
-          setIsBookingChristmasPromo(false);
         }}
         prefillService={bookingPrefillService}
         prefillNotes={bookingPrefillNotes}
-        isChristmasPromo={isBookingChristmasPromo}
       />
 
       {/* ZIP Code Availability Modal for Fully Mobile Rig */}
@@ -282,16 +260,6 @@ export default function App() {
           openBookingModal(serviceName);
         }}
       />
-
-      {/* Christmas Special Promotional Popup */}
-      {IS_PROMO_ACTIVE && (
-        <PromoOfferModal
-          enabled={IS_PROMO_ACTIVE}
-          isOpenControlled={isPromoModalOpen}
-          onCloseControlled={() => setIsPromoModalOpen(false)}
-          onClaimOffer={openChristmasClaimForm}
-        />
-      )}
 
     </div>
   );

@@ -8,8 +8,14 @@ export default defineConfig(() => {
     plugins: [react(), tailwindcss()],
     resolve: {
       alias: {
-        '@': path.resolve(__dirname, '.'),
+        '@': path.resolve(import.meta.dirname, '.'),
       },
+    },
+    build: {
+      // Transpile modern JS syntax (optional chaining, nullish/logical assignment)
+      // for older iOS Safari/WKWebView and Android Instagram in-app browsers.
+      target: ['es2019', 'safari13', 'chrome79'],
+      cssTarget: 'safari13.1',
     },
     server: {
       // HMR is disabled in AI Studio via DISABLE_HMR env var.

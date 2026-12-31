@@ -24,7 +24,11 @@ export const BeforeAfterSection: React.FC<BeforeAfterSectionProps> = () => {
 
   const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
     isDragging.current = true;
-    (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
+    try {
+      (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
+    } catch {
+      // Older iOS WebKit / Instagram in-app browser may throw on pointer capture
+    }
     handleMove(e.clientX);
   };
 
@@ -45,7 +49,7 @@ export const BeforeAfterSection: React.FC<BeforeAfterSectionProps> = () => {
   return (
     <section id="before-after" className="py-20 sm:py-24 bg-[#05080e] relative border-t border-slate-900 overflow-hidden w-full max-w-full">
       {/* Background glow */}
-      <div className="absolute top-1/2 right-1/4 w-96 h-96 bg-cyan-600/10 rounded-full blur-[140px] pointer-events-none max-w-full" />
+      <div className="absolute top-1/2 right-1/4 w-72 sm:w-96 h-72 sm:h-96 bg-cyan-600/10 rounded-full blur-3xl sm:blur-[120px] pointer-events-none max-w-full" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
         
@@ -80,6 +84,8 @@ export const BeforeAfterSection: React.FC<BeforeAfterSectionProps> = () => {
             <img
               src={currentShowcase.afterImage}
               alt="Elite Finish After Detailing"
+              loading="lazy"
+              decoding="async"
               className="absolute inset-0 w-full h-full object-cover object-center pointer-events-none select-none"
               referrerPolicy="no-referrer"
             />
@@ -93,6 +99,8 @@ export const BeforeAfterSection: React.FC<BeforeAfterSectionProps> = () => {
             <img
               src={currentShowcase.beforeImage}
               alt="Needs Detailing Before"
+              loading="lazy"
+              decoding="async"
               className="absolute inset-0 w-full h-full object-cover object-center pointer-events-none select-none"
               style={{ clipPath: `inset(0 ${100 - sliderPosition}% 0 0)` }}
               referrerPolicy="no-referrer"
